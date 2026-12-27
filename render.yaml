@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: vuon-meo
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - { key: DATABASE_URL, sync: false }
+      - { key: KID_USER, sync: false }
+      - { key: KID_PASS, sync: false }
+      - { key: ADMIN_USER, sync: false }
+      - { key: ADMIN_PASS, sync: false }
+      - { key: SESSION_SECRET, generateValue: true }
