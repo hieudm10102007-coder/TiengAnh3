@@ -1,0 +1,137 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vườn Mèo Tiếng Anh 3</title>
+<meta name="claude:search" content="Web ôn tiếng Anh lớp 3 theo chủ đề 20 Unit Global Success, màu hồng trang trí mèo. Bé học từ, nghe chọn hình, xếp câu và nhận sao; phụ huynh xem tiến trình.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffe8f1;--card:#fff;--ink:#5c1f44;--pink:#d6336c;--soft:#ffc2d9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2a0f20;--card:#401a32;--ink:#ffe3ef;--pink:#f783ac;--soft:#76315a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#2a0f20;--card:#401a32;--ink:#ffe3ef;--pink:#f783ac;--soft:#76315a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(var(--soft) 2px,transparent 3px) 0 0/34px 34px;color:var(--ink);font:500 17px/1.4 'Baloo 2',system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:16px}
+h1,h2{font-weight:800;margin:8px 0;text-align:center;line-height:1.2}
+.card{background:var(--card);border:3px solid var(--soft);border-radius:24px;padding:16px;margin:28px 0 12px;position:relative}
+.card::before,.card::after{content:"";position:absolute;top:-19px;left:22px;border:14px solid transparent;border-width:0 14px 18px;border-bottom-color:var(--soft)}
+.card::after{left:auto;right:22px}
+button,select,input{font:inherit;color:var(--ink);background:var(--card);border:3px solid var(--soft);border-radius:18px;padding:9px 14px}
+button{cursor:pointer}button:focus-visible{outline:3px solid var(--pink)}button:disabled{opacity:.45;cursor:default}
+.go{background:var(--pink);border-color:var(--pink);color:var(--card);font-weight:800}
+.node{display:block;width:78%;margin:8px 0;text-align:left}
+.node:nth-of-type(even){margin-left:22%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+.big{font-size:52px;text-align:center;line-height:1.3}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+li{margin-bottom:4px}
+h1{color:var(--pink)}
+.hero{background:linear-gradient(160deg,var(--card),var(--soft));border:4px dashed var(--pink);border-radius:36px;padding:14px;text-align:center}
+progress{width:100%;height:18px;accent-color:var(--pink)}
+.node{display:flex;gap:14px;align-items:center;width:88%;border-radius:40px 16px;box-shadow:0 5px 0 var(--soft)}
+.node:nth-of-type(even){margin-left:12%}
+.node i{font:normal 34px/64px system-ui;width:64px;height:64px;flex:none;text-align:center;border-radius:50%;background:var(--soft)}
+.grid button{box-shadow:0 5px 0 var(--soft)}
+.chat{display:block;text-align:left;margin:6px 24px 6px 0}.me{margin:6px 0 6px 24px;background:var(--soft)}
+h2::after{content:" 🐾";font-size:.7em}
+</style></head><body><main id="app">Mèo đang tải…</main>
+<script>
+const U=`Hello#hello|xin chào|👋;goodbye|tạm biệt|🚪;fine|khỏe|😊;thank you|cảm ơn|🙏#How are you;Fine thank you
+Our names#name|tên|📛;seven|số bảy|7️⃣;eight|số tám|8️⃣;nine|số chín|9️⃣#What is your name;How old are you
+Our friends#friend|bạn|👭;teacher|giáo viên|👩‍🏫;yes|có, phải|✅;no|không|❌#This is my friend;Is this Tony
+Our bodies#eye|mắt|👁️;ear|tai|👂;nose|mũi|👃;mouth|miệng|👄;hand|bàn tay|✋#Touch your nose;Open your mouth
+My hobbies#singing|ca hát|🎤;drawing|vẽ|✏️;dancing|nhảy múa|💃;swimming|bơi|🏊;cooking|nấu ăn|🍳#What is your hobby;I like singing
+Our school#classroom|lớp học|🏫;library|thư viện|📚;gym|phòng thể dục|🤸;playground|sân chơi|🛝;computer room|phòng máy tính|💻#Is this our library;Let's go to the gym
+Classroom instructions#stand up|đứng lên|🧍;sit down|ngồi xuống|🪑;open your book|mở sách|📖;close your book|gấp sách|📕;be quiet|giữ trật tự|🤫#May I come in;May I go out
+My school things#pen|bút mực|🖊️;ruler|thước kẻ|📏;school bag|cặp sách|🎒;notebook|vở|📓;pencil|bút chì|✏️#I have a ruler;Do you have a pen
+Colours#red|màu đỏ|🔴;blue|màu xanh dương|🔵;yellow|màu vàng|🟡;green|màu xanh lá|🟢;black|màu đen|⚫#What colour is it;It is blue
+Break time activities#chess|cờ vua|♟️;football|bóng đá|⚽;badminton|cầu lông|🏸;basketball|bóng rổ|🏀;table tennis|bóng bàn|🏓#What do you do at break time;I play chess
+My family#father|bố|👨;mother|mẹ|👩;brother|anh, em trai|👦;sister|chị, em gái|👧;grandmother|bà|👵#Who is this;She is my mother
+Jobs#doctor|bác sĩ|🧑‍⚕️;farmer|nông dân|🧑‍🌾;cook|đầu bếp|🧑‍🍳;driver|tài xế|🚕;singer|ca sĩ|🎤#What is his job;He is a doctor
+My house#house|ngôi nhà|🏠;living room|phòng khách|🛋️;bedroom|phòng ngủ|🛏️;kitchen|nhà bếp|🍳;bathroom|phòng tắm|🛁;garden|khu vườn|🌷#Where is Mum;She is in the kitchen
+My bedroom#bed|giường|🛏️;chair|cái ghế|🪑;door|cửa ra vào|🚪;window|cửa sổ|🪟;lamp|đèn|💡#There is a lamp in the room;The book is on the desk
+At the dining table#rice|cơm|🍚;fish|cá|🐟;bread|bánh mì|🍞;chicken|thịt gà|🍗;milk|sữa|🥛#Would you like some milk;Yes please
+My pets#cat|con mèo|🐱;dog|con chó|🐶;bird|con chim|🐦;rabbit|con thỏ|🐰;goldfish|cá vàng|🐠#Do you have any cats;I have a dog
+Our toys#kite|con diều|🪁;train|tàu hỏa|🚂;plane|máy bay|✈️;ship|tàu thủy|🚢;teddy bear|gấu bông|🧸#I have a kite;How many toys do you have
+Playing and doing#reading|đang đọc|📖;writing|đang viết|✍️;listening to music|đang nghe nhạc|🎧;watching TV|đang xem ti vi|📺#What are you doing;I am reading
+Outdoor activities#cycling|đạp xe|🚴;skating|trượt patin|🛼;running|chạy|🏃;walking|đi bộ|🚶;flying a kite|thả diều|🪁#What is he doing;He is flying a kite
+At the zoo#monkey|con khỉ|🐵;elephant|con voi|🐘;tiger|con hổ|🐯;peacock|con công|🦚;horse|con ngựa|🐴#What can you see;I can see a monkey`.split("\n").map((l,i)=>{const[t,w,s]=l.split("#");return{id:"u"+(i+1),n:i+1,t,w:w.split(";").map(x=>x.split("|")),s:s.split(";")}});
+const X=`Chào hỏi#hi|chào|🙋;bye|chào nhé|🛫;hello|xin chào|👋#Hello, I'm Ben.~Hi, Ben. I'm Mai.~Chào, mình là Ben. / Chào Ben, mình là Mai.;How are you?~I'm fine, thank you.~Bạn khỏe không? / Mình khỏe, cảm ơn.#I'm = I am (mình là).
+Tên và tuổi#five|số năm|5️⃣;six|số sáu|6️⃣;ten|số mười|🔟#What's your name?~My name's Linh.~Bạn tên gì? / Mình tên Linh.;How old are you?~I'm eight years old.~Bạn mấy tuổi? / Mình 8 tuổi.#Hỏi tuổi dùng How old, trả lời I'm + số.
+Bạn bè#Mr|thầy, ông|👨‍💼;Ms|cô|👩‍💼;that|kia|👉#Is this Tony?~Yes, it is.~Đây là Tony phải không? / Đúng vậy.;Is that Mr Long?~No, it isn't.~Kia là thầy Long à? / Không phải.#This: ở gần. That: ở xa.
+Cơ thể#face|khuôn mặt|🙂;hair|tóc|💇;leg|chân|🦵;arm|cánh tay|💪#What's this?~It's my nose.~Đây là gì? / Mũi của mình.;Touch your ears!~OK!~Chạm vào tai nào! / Được!#my = của mình, your = của bạn.
+Sở thích#walking|đi bộ|🚶;running|chạy|🏃;painting|tô màu|🎨#What's your hobby?~It's drawing.~Sở thích của bạn? / Là vẽ.;Do you like dancing?~Yes, I do.~Bạn thích nhảy không? / Có.#Hoạt động sở thích thường thêm -ing.
+Trường học#art room|phòng mỹ thuật|🎨;music room|phòng âm nhạc|🎵;school|trường học|🎒#Is this our library?~Yes, it is.~Đây là thư viện mình à? / Đúng.;Let's go to the playground.~OK. Let's go.~Ra sân chơi đi. / Đi thôi.#Let's + động từ: rủ cùng làm.
+Hiệu lệnh lớp học#come in|đi vào|🚪;go out|đi ra|🚶;speak|nói|🗣️#May I come in?~Yes, you can.~Em vào được không ạ? / Được.;May I go out?~No, you can't.~Em ra ngoài được không? / Không được.#May I...? dùng để xin phép.
+Đồ dùng học tập#rubber|cục tẩy|🧽;book|quyển sách|📘;pencil case|hộp bút|👝#Do you have a pen?~Yes, I do.~Bạn có bút không? / Có.;Do you have a ruler?~No, I don't.~Bạn có thước không? / Không.#a đứng trước 1 đồ vật: a pen.
+Màu sắc#orange|màu cam|🟠;white|màu trắng|⚪;brown|màu nâu|🟤;pink|màu hồng|🌸#What colour is your bag?~It's pink.~Cặp bạn màu gì? / Màu hồng.;What colour are your pens?~They're blue.~Bút của bạn màu gì? / Màu xanh.#1 vật: It's. Nhiều vật: They're.
+Giờ ra chơi#volleyball|bóng chuyền|🏐;word puzzle|giải ô chữ|🧩;break time|giờ ra chơi|⏰#What do you do at break time?~I play badminton.~Giờ ra chơi bạn làm gì? / Mình đánh cầu lông.;Do you like chess?~Yes, I do.~Bạn thích cờ vua không? / Có.#play + tên môn chơi, không có a/the.
+Gia đình#grandfather|ông|👴;family|gia đình|👨‍👩‍👧;baby|em bé|👶#Who's this?~She's my mother.~Đây là ai? / Mẹ mình.;How old is your brother?~He's ten.~Anh bạn mấy tuổi? / 10 tuổi.#He: nam. She: nữ.
+Nghề nghiệp#teacher|giáo viên|👩‍🏫;nurse|y tá|🏥;worker|công nhân|👷#What's her job?~She's a nurse.~Cô ấy làm gì? / Y tá.;Is he a farmer?~No, he isn't.~Chú ấy là nông dân à? / Không.#his: của anh ấy, her: của cô ấy.
+Ngôi nhà#dining room|phòng ăn|🍽️;yard|sân nhà|🏡;pond|cái ao|🦆#Where's Dad?~He's in the living room.~Bố đâu? / Ở phòng khách.;Is there a garden?~Yes, there is.~Có vườn không? / Có.#in = ở trong.
+Phòng ngủ#desk|bàn học|📚;pillow|cái gối|☁️;picture|bức tranh|🖼️#Where's the lamp?~It's on the desk.~Đèn đâu? / Trên bàn.;Where are the books?~They're under the bed.~Sách đâu? / Dưới gầm giường.#in trong, on trên, under dưới.
+Bàn ăn#egg|trứng|🥚;water|nước lọc|💧;juice|nước ép|🧃;beans|đậu|🫘#Would you like some rice?~Yes, please.~Bạn dùng cơm nhé? / Vâng ạ.;What would you like to drink?~I'd like some juice.~Bạn uống gì? / Nước ép ạ.#Would you like...? là lời mời lịch sự.
+Thú cưng#parrot|con vẹt|🦜;mouse|con chuột|🐭;hamster|chuột hamster|🐹#Do you have any dogs?~No, I don't.~Bạn có chó không? / Không.;How many cats do you have?~I have two cats.~Bạn có mấy mèo? / Hai con.#Từ 2 con trở lên thêm s.
+Đồ chơi#car|ô tô|🚗;doll|búp bê|🪆;yo-yo|con quay yo-yo|🪀#How many kites do you have?~I have three.~Bạn có mấy diều? / Ba cái.;Do you have a doll?~Yes, I do.~Bạn có búp bê không? / Có.#How many + danh từ số nhiều.
+Đang làm gì#singing|đang hát|🎤;dancing|đang múa|💃;drawing a picture|đang vẽ tranh|🖍️#What are you doing?~I'm writing.~Bạn đang làm gì? / Đang viết.;Are you reading?~Yes, I am.~Bạn đang đọc à? / Đúng.#Đang làm: am/is/are + V-ing.
+Ngoài trời#skipping|nhảy dây|🪢;playing football|đá bóng|⚽;park|công viên|🏞️#What's she doing?~She's skating.~Bạn ấy đang làm gì? / Trượt patin.;Is he cycling?~No, he isn't.~Cậu ấy đạp xe à? / Không.#He is = He's, She is = She's.
+Sở thú#bear|con gấu|🐻;lion|sư tử|🦁;zoo|sở thú|🎪;giraffe|hươu cao cổ|🦒#What can you see?~I can see a tiger.~Bạn thấy gì? / Con hổ.;Can you see any horses?~Yes, I can.~Bạn thấy ngựa không? / Có.#an đứng trước nguyên âm: an elephant.`.split("\n");U.forEach((u,i)=>{const[vi,w,q,tip]=X[i].split("#");u.vi=vi;u.tip=tip;u.q=q.split(";").map(x=>x.split("~"));w.split(";").map(x=>x.split("|")).forEach(x=>{if(!u.w.some(y=>y[0]==x[0]))u.w.push(x)})});
+const P=[];U.forEach((u,i)=>{P.push(u);if(i%5==4){const g=U.slice(i-4,i+1);P.push({id:"r"+(i+1)/5,n:i+1,t:"Ôn tập "+(i+1)/5,w:g.flatMap(x=>x.w),s:g.flatMap(x=>x.s),q:g.flatMap(x=>x.q),vi:"Kho báu "+(i+1)/5,tip:"Ôn lại 5 Unit vừa học nhé!"})}});
+const $=document.getElementById("app"),blank=()=>({pin:"",open:1,best:{},log:[],miss:{},days:[]});
+let S=blank(),role="",view="login",Q,note="";
+const done=()=>Object.values(S.best).filter(p=>p>=50).length;
+const esc=x=>String(x).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const stars=p=>p>=90?3:p>=70?2:p>=50?1:0;
+const say=t=>{try{speechSynthesis.cancel();const m=new SpeechSynthesisUtterance(t);m.lang="en-US";m.rate=.75;speechSynthesis.speak(m)}catch(e){}};
+const open=i=>i==0||P[i].n<=S.open||S.best[P[i-1].id]>=50;
+const B=(a,v,t,c="",x="")=>`<button class="${c}" data-a="${a}" data-v="${esc(v)}" ${x}>${t}</button>`;
+async function api(path,body){const r=await fetch("/api/"+path,body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{});const j=await r.json().catch(()=>({}));if(r.status==401&&path!="login"){role="";view="login";throw Error("401")}if(!r.ok)throw Error(j.error||"Lỗi máy chủ");return j}
+const pend=()=>{try{return JSON.parse(localStorage.getItem("meo_wait"))||[]}catch(e){return[]}},keep=a=>{try{localStorage.setItem("meo_wait",JSON.stringify(a))}catch(e){}};
+async function load(){try{const j=await api("me");role=j.role;if(view=="login")view=role=="admin"?"admin":"home";S={...blank(),...j.data};
+ if(role=="kid")for(const x of pend()){S={...blank(),...await api("result",x)};keep(pend().filter(y=>y.t!=x.t))}note=""}catch(e){if(e.message!="401")note="Chưa kết nối được máy chủ, sẽ thử lại."}if(view!="quiz")render()}
+function render(){
+ if(view=="login"){$.innerHTML=`<div class="big">😺🎀</div><h1>Vườn Mèo Tiếng Anh 3</h1><form class="card"><p><input name="u" autocomplete="username" autocapitalize="none" placeholder="Tên đăng nhập" required></p><p><input name="p" type="password" autocomplete="current-password" placeholder="Mật khẩu" required></p><button class="go">Vào vườn</button><p>${esc(note)}</p></form>`;return}
+ let h=note?`<p class="card">${esc(note)}</p>`:"";
+ if(view=="home"){const t=Object.values(S.best).reduce((a,p)=>a+stars(p),0);
+  h+=`<div class="hero"><div class="big">🐱🎀</div><h1>Vườn Mèo Tiếng Anh 3</h1><p>${t<10?"Mèo con":t<30?"Mèo chăm chỉ":t<55?"Mèo thông thái":"Mèo siêu sao"}, bé có ${t}/72 ⭐</p><progress max="24" value="${done()}" aria-label="Tiến trình"></progress><p>Đã qua ${done()}/24 chặng 🐾</p></div>`;
+  P.forEach((u,i)=>{if(i==0)h+="<h2>🐾 Học kì 1</h2>";if(u.id=="u11")h+="<h2>🐾 Học kì 2</h2>";
+   h+=B("unit",i,`<i>${!open(i)?"🔒":u.id[0]=="r"?"🎁":u.w[0][2]}</i><span><b>${u.id[0]=="u"?"Unit "+u.n+": ":""}${u.t}</b><br>${u.vi}<br>${"⭐".repeat(stars(S.best[u.id]||0))||"☆☆☆"}</span>`,"node",open(i)?"":"disabled")});
+  h+=`<div class="row">${role=="admin"?B("admin","","🔑 Góc phụ huynh"):""}${B("logout","","Đăng xuất")}</div>`}
+ if(view=="learn"){const u=Q.u;h+=B("home","","🏠 Về vườn")+`<h1>${u.t}</h1><h2>${u.vi}</h2><div class="card">💡 <b>Ghi nhớ:</b> ${u.tip}</div><h2>📖 Từ vựng (${u.w.length})</h2><div class="grid">${u.w.map(w=>B("say",w[0],`<div class="big">${w[2]}</div><b>${w[0]}</b><br>${w[1]} 🔊`)).join("")}</div><h2>💬 Hội thoại</h2>${u.q.map(([q,a,vi])=>`<div class="card">${B("say",q,"🐱 "+q,"chat")}${B("say",a,"🐰 "+a,"chat me")}<small>${vi}</small></div>`).join("")}<h2>✏️ Mẫu câu</h2>${u.s.map(s=>`<div class="row">${B("say",s,"🔊 "+s)}</div>`).join("")}<div class="row">${B("start","","Làm 12 câu nhận sao","go")}</div>`}
+ if(view=="quiz"){const q=Q.list[Q.i];h+=B("home","","🏠 Dừng")+`<div class="card"><p>Câu ${Q.i+1}/${Q.list.length}</p>`;
+  if(q.k=="order")h+=`<h2>${q.sep?"Nghe rồi xếp câu":"Ghép chữ: "+q.w[2]+" "+q.w[1]}</h2><div class="row">${B("say",q.say,"🔊 Nghe")}</div><h2>${Q.pick.map(i=>q.o[i]).join(q.sep)||"…"}</h2><div class="row">${q.o.map((w,i)=>B("tok",i,w,"",Q.pick.includes(i)||Q.done?"disabled":"")).join("")}${Q.done?"":B("undo","","⌫ Xóa")}</div>`;
+  else if(q.k=="reply")h+=`<h2>Chọn câu trả lời</h2><div class="row">${B("say",q.say,"🐱 "+q.say)}</div>${q.o.map(a=>`<div class="row">${B("ans",a,a,"",Q.done?"disabled":"")}</div>`).join("")}`;
+  else h+=(q.k=="hear"?`<h2>Nghe và chọn hình</h2><div class="row">${B("say",q.say,"🔊 Nghe lại")}</div>`:`<div class="big">${q.w[2]}</div><h2>${q.w[1]} là gì?</h2>`)+`<div class="grid">${q.o.map(w=>B("ans",w[0],q.k=="hear"?`<div class="big">${w[2]}</div>${w[1]}`:w[0],"",Q.done?"disabled":"")).join("")}</div>`;
+  if(Q.done)h+=`<h2>${Q.ok?"Giỏi quá! 😻":"Đáp án: "+q.ans+" 😿"}</h2><div class="row">${B("next","","Tiếp tục","go")}</div>`;h+="</div>"}
+ if(view=="end")h+=`<div class="card"><div class="big">😻</div><h1>${Q.p}%</h1><h2>${"⭐".repeat(stars(Q.p))||"Mình thử lại nhé!"}</h2><div class="row">${B("start","","Làm lại")}${B("home","","Về vườn","go")}</div></div>`;
+ if(view=="admin"){h+=B("home","","🏠 Về vườn")+`<h2>Góc phụ huynh 🐈</h2>`;
+  {const L=S.log,week=S.days.filter(d=>Date.now()-new Date(d)<7*864e5).length,name=id=>P.find(u=>u.id==id)?.t||"?",m=Object.entries(S.miss).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,8);
+   h+=`<div class="card"><b>${Object.values(S.best).filter(p=>p>=50).length}/24</b> bài đã qua<br><b>${week}</b> ngày học trong 7 ngày qua<br>Điểm trung bình: <b>${L.length?Math.round(L.reduce((a,x)=>a+x.p,0)/L.length)+"%":"chưa có"}</b></div>
+   <div class="card"><h2>Lần học gần đây</h2><ul>${L.slice(0,20).map(x=>`<li>${new Date(x.t).toLocaleString("vi-VN")}<br>${esc(name(x.id))}: <b>${+x.p}%</b>, ${+x.min} phút</li>`).join("")||"<li>Bé chưa làm bài nào</li>"}</ul></div>
+   <div class="card"><h2>Từ hay sai</h2>${m.map(x=>`${esc(x[0])} (${+x[1]})`).join(", ")||"Chưa có"}</div>
+   <div class="card">Mở khóa sẵn đến <select id="open" aria-label="Unit mở sẵn">${U.map(u=>`<option value="${u.n}" ${u.n==S.open?"selected":""}>Unit ${u.n}</option>`).join("")}</select></div><div class="card"><h2>Kết quả từng bài</h2><ul>${P.filter(u=>S.best[u.id]!=null).map(u=>`<li>${u.id[0]=="u"?"Unit "+u.n+": ":""}${u.t}: ${+S.best[u.id]}%</li>`).join("")||"<li>Chưa có</li>"}</ul></div><div class="card">${B("reset","","🗑️ Xóa dữ liệu học của bé")}</div>`}}
+ $.innerHTML=h}
+function start(){const u=Q.u,w=mix(u.w),opts=a=>mix([a,...mix(u.w.filter(x=>x[0]!=a[0]&&x[2]!=a[2])).slice(0,3)]);
+ const list=w.slice(0,8).map((a,i)=>({k:i%2?"mean":"hear",w:a,say:a[0],ans:a[0],o:opts(a)}));
+ w.filter(x=>/^[a-z]{3,8}$/i.test(x[0])).reverse().slice(0,2).forEach(a=>list.push({k:"order",sep:"",w:a,say:a[0],ans:a[0],o:mix(a[0].split(""))}));
+ mix(u.q).slice(0,2).forEach(([q,a])=>list.push({k:"reply",say:q,ans:a,o:mix([a,...mix([...new Set(U.flatMap(x=>x.q.map(y=>y[1])))].filter(x=>x!=a&&!u.q.some(y=>y[1]==x))).slice(0,2)])}));
+ mix(u.s).slice(0,2).forEach(s=>list.push({k:"order",sep:" ",say:s,ans:s,o:mix(s.split(" "))}));
+ Q={u,list,i:0,right:0,pick:[],done:false,res:[],t:Date.now()};view="quiz";render();auto()}
+const auto=()=>{const q=Q.list[Q.i];if(q.k!="mean")say(q.say)};
+function mark(ok){const q=Q.list[Q.i];Q.done=true;Q.ok=ok;if(ok)Q.right++;if(q.w)Q.res.push([q.w[0],ok]);say(q.say)}
+$.onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;const{a,v}=b.dataset;
+ if(a=="say")return say(v);
+ if(a=="reset"){if(confirm("Xóa hết sao, lịch sử và từ hay sai của bé? Không khôi phục được."))api("reset",{}).then(load).then(()=>alert("Đã xóa dữ liệu của bé.")).catch(x=>alert(x.message));return}
+ if(a=="home")view="home";if(a=="admin")view="admin";if(a=="logout")return api("logout",{}).then(()=>{role="";view="login";note="";render()});
+ if(a=="unit"){Q={u:P[v]};view="learn";scrollTo(0,0)}
+ if(a=="start")return start();
+ if(a=="ans")mark(v==Q.list[Q.i].ans);
+ if(a=="tok"){Q.pick.push(+v);const q=Q.list[Q.i];if(Q.pick.length==q.o.length)mark(Q.pick.map(i=>q.o[i]).join(q.sep)==q.ans)}
+ if(a=="undo")Q.pick.pop();
+ if(a=="next"){if(++Q.i<Q.list.length){Q.done=false;Q.pick=[];render();return auto()}
+  const q=Q,p=Math.round(q.right/q.list.length*100),now=Date.now();q.p=p;view="end";
+  if(role=="kid"){keep([...pend(),{t:now,id:q.u.id,p,min:Math.max(1,Math.round((now-q.t)/6e4)),res:q.res}]);load()}}
+ render()};
+$.onchange=e=>{if(e.target.id=="open"){const n=+e.target.value;api("open",{open:n}).then(load).catch(e=>{note=e.message;render()})}};
+document.addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.target);try{await api("login",{u:f.get("u"),p:f.get("p")});note="";await load()}catch(x){note=x.message;render()}});
+load();setInterval(()=>{if(role&&(view=="home"||view=="admin")&&!document.hidden&&document.activeElement.tagName!="SELECT")load()},15000);
+</script></body></html>
