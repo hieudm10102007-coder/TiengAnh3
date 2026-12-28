@@ -14,3 +14,7 @@ GitHub → Add file → Upload files → kéo các file vào (ngoài cùng của
 ## Biến môi trường trên Render
 DATABASE_URL (Neon), KID_USER, KID_PASS, ADMIN_USER, ADMIN_PASS, SESSION_SECRET.
 Không ghi mật khẩu vào file trong repo.
+
+## Ảnh mèo (không bắt buộc)
+Đặt tên: meo-chao, meo-anh, meo-toan, meo-dung, meo-sai, meo-thuong (đuôi png/jpg/webp), tải vào ngoài cùng của repo. Chưa có ảnh thì web hiện emoji.
+File chung.js chứa hiệu ứng chuyển động, dùng cho cả hai môn.

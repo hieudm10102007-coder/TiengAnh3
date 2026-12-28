@@ -24,6 +24,10 @@ http.createServer(async(q,res)=>{
   const url=q.url.split("?")[0];
   if(q.method=="GET"&&url=="/"){res.writeHead(200,{"Content-Type":"text/html; charset=utf-8"});return res.end(fs.readFileSync(__dirname+"/index.html"))}
   if(q.method=="GET"&&url=="/toan"){res.writeHead(200,{"Content-Type":"text/html; charset=utf-8"});return res.end(fs.readFileSync(__dirname+"/toan.html"))}
+  if(q.method=="GET"&&url=="/chung.js"){res.writeHead(200,{"Content-Type":"text/javascript; charset=utf-8"});return res.end(fs.readFileSync(__dirname+"/chung.js"))}
+  const im=q.method=="GET"&&/^\/anh\/(meo-[a-z]+)$/.exec(url);
+  if(im){const f=fs.readdirSync(__dirname).find(f=>new RegExp("^"+im[1]+"\\.(png|jpe?g|webp|gif)$","i").test(f));if(!f){res.writeHead(404);return res.end()}
+   const x=f.split(".").pop().toLowerCase();res.writeHead(200,{"Content-Type":"image/"+(x=="jpg"?"jpeg":x),"Cache-Control":"max-age=600"});return res.end(fs.readFileSync(__dirname+"/"+f))}
   let b={};
   if(q.method=="POST"){if(!String(q.headers["content-type"]).startsWith("application/json"))return send(415,{});
    let s="";for await(const c of q){s+=c;if(s.length>(url=="/api/math/work"?3e6:1e4))return send(413,{})}b=JSON.parse(s||"{}")}

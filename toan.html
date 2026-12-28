@@ -10,7 +10,7 @@ button,input,select{font:inherit;color:var(--ink);background:var(--card);border:
 .box{display:inline-block;border:3px dashed var(--main);border-radius:14px;padding:6px;margin:4px;max-width:120px;font-size:22px}
 img{max-width:100%;border-radius:14px}svg{max-width:100%;fill:var(--soft);stroke:var(--ink);stroke-width:3}svg text{fill:var(--ink);stroke:none;font-size:18px}
 progress{width:100%;height:18px;accent-color:var(--main)}
-</style></head><body><main id="app">Mèo đang tải…</main><script>
+</style></head><body><main id="app">Mèo đang tải…</main><script src="/chung.js"></script><script>
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)],$=document.getElementById("app");
 const esc=x=>String(x).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const groups=(n,m)=>Array(n).fill(`<span class="box">${"🐟".repeat(m)}</span>`).join("");
@@ -50,33 +50,33 @@ const N=["Nhân là cộng nhiều số bằng nhau: 4 × 3 = 4 + 4 + 4.","Đổ
 const C=[["Chương 1 · Nhân và chia",[0,1,2,3,4]],["Chương 2 · Tính và giải toán",[5,6,19,23,20]],["Chương 3 · Hình học",[12,13,14,15,7,8]],["Chương 4 · Số lớn và đời sống",[16,17,18,10,11,9,21,22]]];
 const star=i=>D.best[i]>=90?3:D.best[i]>=70?2:D.best[i]>=50?1:0;
 function home(){const ids=C.flatMap(c=>c[1]),n=ids.filter(star).length,s=ids.reduce((a,i)=>a+star(i),0);
- return`<div class="card"><h2>${s<12?"🐱 Mèo tập đếm":s<36?"😺 Mèo tính nhanh":s<60?"😸 Mèo thông thái":"😻 Mèo giáo sư"}</h2><progress max="24" value="${n}"></progress><p>${n}/24 chủ đề · ${s}/72 ⭐</p>${B("topic",24,"🏆 Thử thách tổng hợp","go")}</div>`+C.map(([t,l])=>`<h2>${t}</h2>`+l.map(i=>B("topic",i,`${T[i][1]} <b>${T[i][0]}</b> ${"⭐".repeat(star(i))}`,"wide")).join("")).join("")}
+ return`<div class="card"><h2>${s<12?"🐱 Mèo tập đếm":s<36?"😺 Mèo tính nhanh":s<60?"😸 Mèo thông thái":"😻 Mèo giáo sư"}</h2><progress max="24" value="${n}"></progress><p>${n}/24 chủ đề · ${s}/72 ⭐</p>${B("topic",24,"🏆 Thử thách tổng hợp","go")}</div>`+C.map(([t,l])=>`<h2>${t}</h2>`+`<div class="tiles">`+l.map(i=>B("topic",i,`<span>${T[i][1]}</span><b>${T[i][0]}</b><br>${"⭐".repeat(star(i))||"☆☆☆"}`)).join("")+`</div>`).join("")}
 let D,view="home",u,Z,photo="",imgs={},busy=false;
 async function api(p,b){const r=await fetch("/api/math"+p,b?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}:{});if(r.status==401){location="/";throw Error()}const j=await r.json();if(!r.ok)throw Error(j.error||"Lỗi");return j}
 const fail=()=>alert("Chưa gửi được, kiểm tra mạng rồi thử lại nhé.");
 const load=async()=>{D=await api("");draw()};
 const B=(a,v,t,c="")=>`<button class="${c}" data-a="${a}" data-v="${v}">${t}</button>`;
 function question(){const[pic,q,ans,op]=T[u][2](),s=String(ans),o=new Set(op?op.map(String):[s]);for(let i=0;!op&&o.size<4&&i<60;i++)o.add(s[1]=="/"?"1/"+R(2,9):s.includes("giờ")?`${R(1,12)} giờ ${R(1,11)*5} phút`:String(Math.max(0,ans+pick([-10,-3,-2,-1,1,2,3,10]))));Z.q={pic,q,ans:s,input:!op&&typeof ans=="number"&&Z.i%3==2,o:[...o].sort(()=>Math.random()-.5)};Z.done=""}
-const work=w=>`<div class="card">${new Date(w.t).toLocaleString("vi-VN")}<p>${esc(w.q)}</p>${imgs[w.t]?`<img alt="Bài làm" src="${imgs[w.t]}">`:B("img",w.t,"🖼️ Xem ảnh")}<p><b>${w.score!=null?`Điểm: ${w.score}/10 ${esc(w.note||"")}`:"⏳ Chờ chấm"}</b></p>${D.role=="admin"?`<select id="s${w.t}" aria-label="Điểm">${[10,9,8,7,6,5,4,3,2,1,0].map(n=>`<option ${n==w.score?"selected":""}>${n}</option>`).join("")}</select><input id="n${w.t}" placeholder="Lời nhận xét" value="${esc(w.note||"")}">${B("grade",w.t,"Chấm","go")}`:""}</div>`;
-function draw(){let h=`<a href="/">🔁 Đổi môn</a><h1>🐱💙 Mèo Xanh Học Toán 3</h1>`;
+const work=w=>`<div class="card">${new Date(w.t).toLocaleString("vi-VN")}<p>${esc(w.q)}</p>${imgs[w.t]?`<img alt="Bài làm" src="${imgs[w.t]}">`:B("img",w.t,"🖼️ Xem ảnh")}<p><b>${w.score!=null?`Điểm: ${w.score}/10 ${esc(w.note||"")}`:"⏳ Chờ chấm"}</b></p>${D.role=="admin"?`<select id="s${w.t}" aria-label="Điểm"><option value="">Chọn điểm</option>${[10,9,8,7,6,5,4,3,2,1,0].map(n=>`<option ${n==w.score?"selected":""}>${n}</option>`).join("")}</select><input id="n${w.t}" placeholder="Lời nhận xét" value="${esc(w.note||"")}">${B("grade",w.t,"Chấm","go")}`:""}</div>`;
+function draw(){let h=`<a class="back" href="/">🔁 Đổi môn</a>${view=="home"?pic("meo-toan","🐱"):""}<h1>🐱💙 Mèo Xanh Học Toán 3</h1>`;
  if(D.role=="admin")h+=`<div class="card">${B("reload","","↻ Làm mới")}<p><b>${D.works.filter(w=>w.score==null).length}</b> bài chờ chấm</p></div>${D.works.map(work).join("")}<h2>Cần ôn thêm</h2><div class="card">${Object.entries(D.best).filter(x=>x[1]<70).map(([i,p])=>`${T[i][0]}: ${+p}%`).join("<br>")||"Chưa phát hiện chủ đề yếu"}<p>Số ngày học trong 7 ngày qua: <b>${new Set(D.log.filter(x=>Date.now()-x.t<6048e5).map(x=>new Date(x.t).toDateString())).size}</b></p></div><h2>Luyện tập gần đây</h2><div class="card">${D.log.slice(0,20).map(x=>`${new Date(x.t).toLocaleString("vi-VN")}: ${T[x.id][0]} <b>${x.p}%</b>`).join("<br>")||"Chưa có"}</div>${B("reset","","🗑️ Xóa dữ liệu Toán")}`;
  else if(view=="home")h+=home()+`<h2>Bài đã nộp</h2>${D.works.map(work).join("")||"<div class=card>Chưa có bài</div>"}`;
  else{h+=B("home","","🏠 Về nhà mèo")+`<h2>${T[u][0]}</h2>`;
   if(view=="topic")h+=`<div class="card">💡 <b>Ghi nhớ:</b> ${N[u]}<br>${B("quiz","","🎯 Làm 10 câu","go")}</div>${T[u][3].length?"<h2>✍️ Tự luận</h2>":""}`+T[u][3].map((q,i)=>`<div class="card"><p>${q}</p>${B("write",i,"📷 Làm ra giấy và nộp")}</div>`).join("");
   if(view=="write")h+=`<div class="card"><p><b>${Z}</b></p><p>Làm bài ra giấy, ghi rõ lời giải rồi chụp thật rõ.</p><input type="file" accept="image/*" capture="environment" aria-label="Chụp bài làm">${photo?`<img alt="Ảnh sắp nộp" src="${photo}">${B("send","","💌 Gửi phụ huynh chấm","go")}`:""}</div>`;
-  if(view=="quiz")h+=Z.i<10?`<div class="card">Câu ${Z.i+1}/10<div>${Z.q.pic}</div><h2>${Z.q.q}</h2>${Z.q.input?`<p>✏️ Tự điền đáp số</p><input id="in" inputmode="numeric" aria-label="Đáp số">${B("typed","","Trả lời","go")}`:Z.q.o.map(o=>B("ans",esc(o),esc(o))).join("")}${Z.done?`<p>${Z.done}</p>${B("next","","Tiếp tục","go")}`:""}</div>`:`<div class="card"><h1>😻 ${Z.n}/10</h1></div>`}
- $.innerHTML=h}
+  if(view=="quiz")h+=Z.i<10?`<div class="card">Câu ${Z.i+1}/10<div class="bar"><i style="width:${Z.i*10+10}%"></i></div><div>${Z.q.pic}</div><h2>${Z.q.q}</h2>${Z.q.input?`<p>✏️ Tự điền đáp số</p><input id="in" inputmode="numeric" aria-label="Đáp số">${B("typed","","Trả lời","go")}`:Z.q.o.map(o=>B("ans",esc(o),esc(o))).join("")}${Z.done?`<div class="${Z.done.startsWith("Đúng")?"yes":"no"}">${Z.done.startsWith("Đúng")?pic("meo-dung","😻"):pic("meo-sai","😿")}</div><p>${Z.done}</p>${B("next","","Tiếp tục","go")}`:""}</div>`:`<div class="card">${pic("meo-thuong","😻")}<h1>${Z.n}/10</h1></div>`}
+ paint($,h,view+(u??"")+(view=="quiz"?Z.i:""))}
 $.onclick=async e=>{const el=e.target.closest("[data-a]");if(!el)return;const{a,v}=el.dataset;
  if(a=="home"){view="home";return load()}if(a=="reload")return load();
  if(a=="topic"){u=+v;view="topic"}
  if(a=="quiz"){view="quiz";Z={i:0,n:0};question()}
  if(a=="ans"){if(Z.done)return;const ok=v==Z.q.ans;Z.n+=ok;Z.done=ok?"Đúng rồi! 😻":"Đáp án: "+Z.q.ans+" 😿"}
  if(a=="typed"){const x=document.getElementById("in").value.replace(/\s/g,"");if(Z.done||!x)return;const ok=x==Z.q.ans;Z.n+=ok;Z.done=ok?"Đúng rồi! 😻":"Đáp án: "+Z.q.ans+" 😿"}
- if(a=="next"){if(++Z.i<10)question();else api("/quiz",{id:u,p:Z.n*10}).catch(fail)}
+ if(a=="next"){if(++Z.i<10)question();else rain(["⭐","🐾","💙"]),api("/quiz",{id:u,p:Z.n*10}).catch(fail)}
  if(a=="write"){view="write";Z=T[u][3][v];photo=""}
  if(a=="send"){if(busy)return;busy=true;try{await api("/work",{q:Z,img:photo});alert("Đã gửi bài! 🐱");view="home";photo="";await load()}catch(x){fail()}busy=false;return}
- if(a=="img")imgs[v]=(await api("/img?t="+v)).img;
- if(a=="grade"){try{await api("/grade",{t:+v,score:+document.getElementById("s"+v).value,note:document.getElementById("n"+v).value});await load()}catch(x){fail()}return}
+ if(a=="img"){imgs[v]=(await api("/img?t="+v)).img;el.outerHTML=`<img alt="Bài làm" src="${imgs[v]}">`;return}
+ if(a=="grade"){if(!document.getElementById("s"+v).value){alert("Bạn chọn điểm trước nhé.");return}try{await api("/grade",{t:+v,score:+document.getElementById("s"+v).value,note:document.getElementById("n"+v).value});await load()}catch(x){fail()}return}
  if(a=="reset"){if(confirm("Xóa hết điểm và ảnh bài làm môn Toán?")){await api("/reset",{ok:1});imgs={};await load()}return}
  draw()};
 $.onchange=e=>{const f=e.target.files?.[0];if(!f)return;const i=new Image;i.onload=()=>{const k=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);photo=c.toDataURL("image/jpeg",.7);draw()};i.src=URL.createObjectURL(f)};

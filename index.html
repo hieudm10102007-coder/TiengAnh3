@@ -31,9 +31,10 @@ progress{width:100%;height:18px;accent-color:var(--pink)}
 .node i{font:normal 34px/64px system-ui;width:64px;height:64px;flex:none;text-align:center;border-radius:50%;background:var(--soft)}
 .grid button{box-shadow:0 5px 0 var(--soft)}
 .chat{display:block;text-align:left;margin:6px 24px 6px 0}.me{margin:6px 0 6px 24px;background:var(--soft)}
-h2::after{content:" 🐾";font-size:.7em}
+
 .subject{display:block;width:100%;margin:16px 0;padding:22px;text-align:center;font:800 26px 'Baloo 2',system-ui;color:#fff;background:var(--c);border:0;border-radius:36px;text-decoration:none;cursor:pointer}.subject b{display:block;font-size:56px}
 </style></head><body><main id="app">Mèo đang tải…</main>
+<script src="/chung.js"></script>
 <script>
 const U=`Hello#hello|xin chào|👋;goodbye|tạm biệt|🚪;fine|khỏe|😊;thank you|cảm ơn|🙏#How are you;Fine thank you
 Our names#name|tên|📛;seven|số bảy|7️⃣;eight|số tám|8️⃣;nine|số chín|9️⃣#What is your name;How old are you
@@ -90,28 +91,28 @@ const pend=()=>{try{return JSON.parse(localStorage.getItem("meo_wait"))||[]}catc
 async function load(){try{const j=await api("me");role=j.role;if(view=="login")view="pick";S={...blank(),...j.data};
  if(role=="kid")for(const x of pend()){S={...blank(),...await api("result",x)};keep(pend().filter(y=>y.t!=x.t))}note=""}catch(e){if(e.message!="401")note="Chưa kết nối được máy chủ, sẽ thử lại."}if(view!="quiz")render()}
 function render(){
- if(view=="login"){$.innerHTML=`<div class="big">😺🎀</div><h1>Vườn Mèo Tiếng Anh 3</h1><form class="card"><p><input name="u" autocomplete="username" autocapitalize="none" placeholder="Tên đăng nhập" required></p><p><input name="p" type="password" autocomplete="current-password" placeholder="Mật khẩu" required></p><button class="go">Vào vườn</button><p>${esc(note)}</p></form>`;return}
- if(view=="pick"){$.innerHTML=`<div class="hero"><div class="big">😺📚</div><h1>Hôm nay mình học gì?</h1><p>${role=="admin"?"Chọn môn để xem tiến trình của bé":"Chọn một môn nhé!"}</p></div><button class="subject" data-a="english" style="--c:#c2255c"><b>🐱🎀</b>Tiếng Anh 3</button><a class="subject" href="/toan" style="--c:#1864ab"><b>🐱💙</b>Toán 3</a><div class="row">${B("logout","","Đăng xuất")}</div>`;return}
+ if(view=="login"){paint($,`${pic("meo-chao","😺")}<h1>Vườn Mèo Tiếng Anh 3</h1><form class="card"><p><input name="u" autocomplete="username" autocapitalize="none" placeholder="Tên đăng nhập" required></p><p><input name="p" type="password" autocomplete="current-password" placeholder="Mật khẩu" required></p><button class="go">Vào vườn</button><p>${esc(note)}</p></form>`,view);return}
+ if(view=="pick"){paint($,`<div class="hero">${pic("meo-chao","😺")}<h1>Hôm nay mình học gì?</h1><p>${role=="admin"?"Chọn môn để xem tiến trình của bé":"Chọn một môn nhé!"}</p></div><button class="subject" data-a="english" style="--c:#c2255c"><b>🐱🎀</b>Tiếng Anh 3</button><a class="subject" href="/toan" style="--c:#1864ab"><b>🐱💙</b>Toán 3</a><div class="row">${B("logout","","Đăng xuất")}</div>`,view);return}
  let h=note?`<p class="card">${esc(note)}</p>`:"";
  if(view=="home"){const t=Object.values(S.best).reduce((a,p)=>a+stars(p),0);
-  h+=`<div class="hero"><div class="big">🐱🎀</div><h1>Vườn Mèo Tiếng Anh 3</h1><p>${t<10?"Mèo con":t<30?"Mèo chăm chỉ":t<55?"Mèo thông thái":"Mèo siêu sao"}, bé có ${t}/72 ⭐</p><progress max="24" value="${done()}" aria-label="Tiến trình"></progress><p>Đã qua ${done()}/24 chặng 🐾</p></div>`;
+  h+=`<div class="hero">${pic("meo-anh","🐱")}<h1>Vườn Mèo Tiếng Anh 3</h1><p>${t<10?"Mèo con":t<30?"Mèo chăm chỉ":t<55?"Mèo thông thái":"Mèo siêu sao"}, bé có ${t}/72 ⭐</p><progress max="24" value="${done()}" aria-label="Tiến trình"></progress><p>Đã qua ${done()}/24 chặng 🐾</p></div>`;
   P.forEach((u,i)=>{if(i==0)h+="<h2>🐾 Học kì 1</h2>";if(u.id=="u11")h+="<h2>🐾 Học kì 2</h2>";
    h+=B("unit",i,`<i>${!open(i)?"🔒":u.id[0]=="r"?"🎁":u.w[0][2]}</i><span><b>${u.id[0]=="u"?"Unit "+u.n+": ":""}${u.t}</b><br>${u.vi}<br>${"⭐".repeat(stars(S.best[u.id]||0))||"☆☆☆"}</span>`,"node",open(i)?"":"disabled")});
   h+=`<div class="row">${role=="admin"?B("admin","","🔑 Góc phụ huynh"):""}${B("pick","","🔁 Đổi môn")}${B("logout","","Đăng xuất")}</div>`}
  if(view=="learn"){const u=Q.u;h+=B("home","","🏠 Về vườn")+`<h1>${u.t}</h1><h2>${u.vi}</h2><div class="card">💡 <b>Ghi nhớ:</b> ${u.tip}</div><h2>📖 Từ vựng (${u.w.length})</h2><div class="grid">${u.w.map(w=>B("say",w[0],`<div class="big">${w[2]}</div><b>${w[0]}</b><br>${w[1]} 🔊`)).join("")}</div><h2>💬 Hội thoại</h2>${u.q.map(([q,a,vi])=>`<div class="card">${B("say",q,"🐱 "+q,"chat")}${B("say",a,"🐰 "+a,"chat me")}<small>${vi}</small></div>`).join("")}<h2>✏️ Mẫu câu</h2>${u.s.map(s=>`<div class="row">${B("say",s,"🔊 "+s)}</div>`).join("")}<div class="row">${B("start","","Làm 12 câu nhận sao","go")}</div>`}
- if(view=="quiz"){const q=Q.list[Q.i];h+=B("home","","🏠 Dừng")+`<div class="card"><p>Câu ${Q.i+1}/${Q.list.length}</p>`;
+ if(view=="quiz"){const q=Q.list[Q.i];h+=B("home","","🏠 Dừng")+`<div class="card"><p>Câu ${Q.i+1}/${Q.list.length}</p><div class="bar"><i style="width:${(Q.i+1)/Q.list.length*100}%"></i></div>`;
   if(q.k=="order")h+=`<h2>${q.sep?"Nghe rồi xếp câu":"Ghép chữ: "+q.w[2]+" "+q.w[1]}</h2><div class="row">${B("say",q.say,"🔊 Nghe")}</div><h2>${Q.pick.map(i=>q.o[i]).join(q.sep)||"…"}</h2><div class="row">${q.o.map((w,i)=>B("tok",i,w,"",Q.pick.includes(i)||Q.done?"disabled":"")).join("")}${Q.done?"":B("undo","","⌫ Xóa")}</div>`;
   else if(q.k=="reply")h+=`<h2>Chọn câu trả lời</h2><div class="row">${B("say",q.say,"🐱 "+q.say)}</div>${q.o.map(a=>`<div class="row">${B("ans",a,a,"",Q.done?"disabled":"")}</div>`).join("")}`;
   else h+=(q.k=="hear"?`<h2>Nghe và chọn hình</h2><div class="row">${B("say",q.say,"🔊 Nghe lại")}</div>`:`<div class="big">${q.w[2]}</div><h2>${q.w[1]} là gì?</h2>`)+`<div class="grid">${q.o.map(w=>B("ans",w[0],q.k=="hear"?`<div class="big">${w[2]}</div>${w[1]}`:w[0],"",Q.done?"disabled":"")).join("")}</div>`;
-  if(Q.done)h+=`<h2>${Q.ok?"Giỏi quá! 😻":"Đáp án: "+q.ans+" 😿"}</h2><div class="row">${B("next","","Tiếp tục","go")}</div>`;h+="</div>"}
- if(view=="end")h+=`<div class="card"><div class="big">😻</div><h1>${Q.p}%</h1><h2>${"⭐".repeat(stars(Q.p))||"Mình thử lại nhé!"}</h2><div class="row">${B("start","","Làm lại")}${B("home","","Về vườn","go")}</div></div>`;
+  if(Q.done)h+=`<div class="${Q.ok?"yes":"no"}">${pic(Q.ok?"meo-dung":"meo-sai",Q.ok?"😻":"😿")}</div><h2>${Q.ok?"Giỏi quá! 😻":"Đáp án: "+q.ans+" 😿"}</h2><div class="row">${B("next","","Tiếp tục","go")}</div>`;h+="</div>"}
+ if(view=="end")h+=`<div class="card">${pic("meo-thuong","😻")}<h1>${Q.p}%</h1><h2>${"⭐".repeat(stars(Q.p))||"Mình thử lại nhé!"}</h2><div class="row">${B("start","","Làm lại")}${B("home","","Về vườn","go")}</div></div>`;
  if(view=="admin"){h+=B("pick","","🔁 Đổi môn")+B("home","","🏠 Về vườn")+`<h2>Góc phụ huynh 🐈</h2>`;
   {const L=S.log,week=S.days.filter(d=>Date.now()-new Date(d)<7*864e5).length,name=id=>P.find(u=>u.id==id)?.t||"?",m=Object.entries(S.miss).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,8);
    h+=`<div class="card"><b>${Object.values(S.best).filter(p=>p>=50).length}/24</b> bài đã qua<br><b>${week}</b> ngày học trong 7 ngày qua<br>Điểm trung bình: <b>${L.length?Math.round(L.reduce((a,x)=>a+x.p,0)/L.length)+"%":"chưa có"}</b></div>
    <div class="card"><h2>Lần học gần đây</h2><ul>${L.slice(0,20).map(x=>`<li>${new Date(x.t).toLocaleString("vi-VN")}<br>${esc(name(x.id))}: <b>${+x.p}%</b>, ${+x.min} phút</li>`).join("")||"<li>Bé chưa làm bài nào</li>"}</ul></div>
    <div class="card"><h2>Từ hay sai</h2>${m.map(x=>`${esc(x[0])} (${+x[1]})`).join(", ")||"Chưa có"}</div>
    <div class="card">Mở khóa sẵn đến <select id="open" aria-label="Unit mở sẵn">${U.map(u=>`<option value="${u.n}" ${u.n==S.open?"selected":""}>Unit ${u.n}</option>`).join("")}</select></div><div class="card"><h2>Kết quả từng bài</h2><ul>${P.filter(u=>S.best[u.id]!=null).map(u=>`<li>${u.id[0]=="u"?"Unit "+u.n+": ":""}${u.t}: ${+S.best[u.id]}%</li>`).join("")||"<li>Chưa có</li>"}</ul></div><div class="card">${B("reset","","🗑️ Xóa dữ liệu học của bé")}</div>`}}
- $.innerHTML=h}
+ paint($,h,view+(view=="quiz"?Q.i:""))}
 function start(){const u=Q.u,w=mix(u.w),opts=a=>mix([a,...mix(u.w.filter(x=>x[0]!=a[0]&&x[2]!=a[2])).slice(0,3)]);
  const list=w.slice(0,8).map((a,i)=>({k:i%2?"mean":"hear",w:a,say:a[0],ans:a[0],o:opts(a)}));
  w.filter(x=>/^[a-z]{3,8}$/i.test(x[0])).reverse().slice(0,2).forEach(a=>list.push({k:"order",sep:"",w:a,say:a[0],ans:a[0],o:mix(a[0].split(""))}));
@@ -131,7 +132,7 @@ $.onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;const{a,v}=b.dat
  if(a=="tok"){Q.pick.push(+v);const q=Q.list[Q.i];if(Q.pick.length==q.o.length)mark(Q.pick.map(i=>q.o[i]).join(q.sep)==q.ans)}
  if(a=="undo")Q.pick.pop();
  if(a=="next"){if(++Q.i<Q.list.length){Q.done=false;Q.pick=[];render();return auto()}
-  const q=Q,p=Math.round(q.right/q.list.length*100),now=Date.now();q.p=p;view="end";
+  const q=Q,p=Math.round(q.right/q.list.length*100),now=Date.now();q.p=p;view="end";rain(["⭐","🐾","💖"]);
   if(role=="kid"){keep([...pend(),{t:now,id:q.u.id,p,min:Math.max(1,Math.round((now-q.t)/6e4)),res:q.res}]);load()}}
  render()};
 $.onchange=e=>{if(e.target.id=="open"){const n=+e.target.value;api("open",{open:n}).then(load).catch(e=>{note=e.message;render()})}};
