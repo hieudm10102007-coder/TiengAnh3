@@ -16,21 +16,22 @@ const esc=x=>String(x).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const groups=(n,m)=>Array(n).fill(`<span class="box">${"🐟".repeat(m)}</span>`).join("");
 const rect=(a,b)=>`<svg viewBox="0 0 260 150"><rect x="30" y="10" width="200" height="100"/><text x="105" y="135">${a} cm</text><text x="234" y="65">${b}</text></svg>`;
 const clock=(h,m)=>{const hand=(d,l)=>`<line x1="80" y1="80" x2="${80+l*Math.sin(d*Math.PI/180)}" y2="${80-l*Math.cos(d*Math.PI/180)}"/>`;return`<svg width="160" viewBox="0 0 160 160"><circle cx="80" cy="80" r="75"/>${[...Array(12)].map((_,i)=>`<text text-anchor="middle" x="${80+60*Math.sin((i+1)*Math.PI/6)}" y="${86-60*Math.cos((i+1)*Math.PI/6)}">${i+1}</text>`).join("")}${hand(h*30+m/2,32)}${hand(m*6,48)}</svg>`};
-const mul=ts=>()=>{const a=pick(ts),n=R(2,6);return[groups(n,a),`${n} đĩa, mỗi đĩa ${a} con cá. ${a} × ${n} = ?`,a*n]};
+const mul=ts=>()=>{const a=pick(ts),n=R(2,9);return[groups(n,a),`${n} đĩa, mỗi đĩa ${a} con cá. ${a} × ${n} = ?`,a*n]};
 // tên, hình, sinh câu hỏi, 2 đề tự luận
 const T=[
-["Bảng nhân 3, 4, 6","🐟",mul([3,4,6]),["Mỗi con mèo có 4 cái chân. Hỏi 7 con mèo có bao nhiêu cái chân?","Mỗi hộp có 6 bánh. Mẹ mua 5 hộp, đã ăn 8 bánh. Còn lại bao nhiêu bánh?"]],
-["Bảng nhân 7, 8, 9","🐠",mul([7,8,9]),["Một tuần có 7 ngày. 4 tuần và 3 ngày có bao nhiêu ngày?","Mỗi hàng trồng 9 cây. 6 hàng trồng được bao nhiêu cây?"]],
+["Bảng nhân 2, 3, 4, 5","🐟",mul([2,3,4,5]),["Mỗi con mèo có 4 cái chân. Hỏi 7 con mèo có bao nhiêu cái chân?","Mỗi hộp có 6 bánh. Mẹ mua 5 hộp, đã ăn 8 bánh. Còn lại bao nhiêu bánh?"]],
+["Bảng nhân 6, 7, 8, 9","🐠",mul([6,7,8,9]),["Một tuần có 7 ngày. 4 tuần và 3 ngày có bao nhiêu ngày?","Mỗi hàng trồng 9 cây. 6 hàng trồng được bao nhiêu cây?"]],
 ["Phép chia","🍽️",()=>{const n=R(2,5),m=R(2,9);return[`<div style="font-size:24px">${"🐟".repeat(n*m)}</div>${"🐱".repeat(n)}`,`Chia đều ${n*m} con cá cho ${n} bạn mèo. Mỗi bạn được mấy con?`,m]},["Có 48 quyển vở chia đều cho 6 bạn. Mỗi bạn được mấy quyển?","Có 35 lít dầu rót vào các can, mỗi can 5 lít. Cần mấy can?"]],
 ["Một phần mấy","🍕",()=>{const n=R(2,9);return[`<svg viewBox="0 0 ${n*30+4} 44">${[...Array(n)].map((_,i)=>`<rect x="${i*30+2}" y="2" width="30" height="40" style="fill:var(--${i?"card":"main"})"/>`).join("")}</svg>`,"Phần tô đậm là một phần mấy của băng giấy?","1/"+n]},["Có 24 quả cam, đã bán 1/4 số cam. Hỏi còn lại bao nhiêu quả?","Lan có 30 nhãn vở, cho em 1/5 số đó. Lan cho em mấy nhãn vở?"]],
-["Gấp, giảm số lần","🎈",()=>{const a=R(2,9),k=R(2,6),up=R(0,1);return["🎈".repeat(up?a:a*k),up?`Gấp ${a} lên ${k} lần được mấy?`:`Giảm ${a*k} đi ${k} lần được mấy?`,up?a*k:a]},["An có 8 viên bi, Bình có số bi gấp 3 lần An. Cả hai có bao nhiêu viên?","Một sợi dây dài 45 cm, giảm đi 5 lần thì dài bao nhiêu?"]],
+["Gấp, giảm, gấp mấy lần","🎈",()=>{const a=R(2,9),k=R(2,6),up=R(0,1);if(!R(0,2))return["🎈".repeat(a)+"<br>"+"🎈".repeat(a*k),`${a*k} gấp mấy lần ${a}?`,k];return["🎈".repeat(up?a:a*k),up?`Gấp ${a} lên ${k} lần được mấy?`:`Giảm ${a*k} đi ${k} lần được mấy?`,up?a*k:a]},["An có 8 viên bi, Bình có số bi gấp 3 lần An. Cả hai có bao nhiêu viên?","Một sợi dây dài 45 cm, giảm đi 5 lần thì dài bao nhiêu?"]],
 ["Chia có dư","🧺",()=>{const d=R(3,6),q=R(2,5),r=R(1,d-1);return[groups(q,d)+"🐟".repeat(r),`${q*d+r} : ${d} được ${q}, dư mấy?`,r]},["Có 31 học sinh, mỗi bàn ngồi 2 bạn. Cần ít nhất mấy bàn?","Có 50 quả trứng xếp vào vỉ 6 quả. Xếp được mấy vỉ, còn thừa mấy quả?"]],
-["Nhân số lớn","🚀",()=>{const a=R(12,320),b=R(2,3);return["🧮",`${a} × ${b} = ?`,a*b]},["Đặt tính rồi tính: 214 × 4; 108 × 7; 96 : 4","Mỗi thùng có 125 gói sữa. 6 thùng có bao nhiêu gói?"]],
+["Nhân, chia đến 1000","🚀",()=>{const b=R(2,8),a=R(101,Math.floor(999/b));const k=R(0,1);return["🧮",k?`${a} × ${b} = ?`:`${a*b} : ${b} = ?`,k?a*b:a]},["Đặt tính rồi tính: 214 × 4; 108 × 7; 96 : 4","Mỗi thùng có 125 gói sữa. 6 thùng có bao nhiêu gói?"]],
 ["Chu vi","📐",()=>{const a=R(6,20),b=R(2,5);return[rect(a,b+" cm"),"Chu vi hình chữ nhật là bao nhiêu cm?",(a+b)*2]},["Tính chu vi hình vuông cạnh 9 cm.","Mảnh vườn chữ nhật dài 25 m, rộng 12 m. Tính chu vi."]],
 ["Diện tích","🟦",()=>{const a=R(2,7),b=R(2,5);return[Array(b).fill("🟦".repeat(a)).join("<br>"),"Mỗi ô là 1 cm². Diện tích hình là bao nhiêu cm²?",a*b]},["Tính diện tích hình chữ nhật dài 8 cm, rộng 5 cm.","Tính diện tích hình vuông có chu vi 28 cm."]],
 ["Xem đồng hồ","⏰",()=>{const h=R(1,12),m=R(1,11)*5;return[clock(h,m),"Đồng hồ chỉ mấy giờ?",`${h} giờ ${m} phút`]},["Vẽ đồng hồ chỉ 7 giờ 15 phút và 9 giờ kém 10 phút.","Em học bài từ 19 giờ 15 phút đến 20 giờ. Em học bao lâu?"]],
 ["Cộng trừ đến 100 000","🏔️",()=>{const a=R(20000,70000),b=R(1000,19999),s=R(0,1);return["🏔️",`${a} ${s?"+":"−"} ${b} = ?`,s?a+b:a-b]},["Đặt tính rồi tính: 45 273 + 28 516; 80 000 − 23 456","Kho có 36 500 kg gạo, đã xuất 17 250 kg. Còn lại bao nhiêu?"]],
 ["Tiền Việt Nam","💵",()=>{const a=pick([2,5,10,20]),b=pick([1,2,5]),n=R(2,4);return[`<span class="box">💵 ${a} 000đ</span>`.repeat(n)+`<span class="box">💵 ${b} 000đ</span>`,"Có tất cả bao nhiêu nghìn đồng?",a*n+b]},["Em có 50 000 đồng, mua vở 18 000 đồng và bút 7 000 đồng. Còn lại bao nhiêu?","Mua 3 cái bánh, mỗi cái 8 000 đồng. Phải trả bao nhiêu?"]]];
+const H1=[30,0,31,1,2,3,12,13,14,15,32,5,4,23,20,6,19];
 const svg=(w,ht,x)=>`<svg width="${w}" viewBox="0 0 ${w} ${ht}">${x}</svg>`,line=d=>`<path style="fill:none" d="${d}"/>`,big=x=>`<div style="font-size:44px">${x}</div>`;
 T.push(
 ["Góc vuông","📐",()=>{const d=pick([90,90,45,60,120,135]),r=d*Math.PI/180;return[svg(200,110,line(`M180 100H90L${90+80*Math.cos(r)} ${100-80*Math.sin(r)}`)),"Đây là góc gì?",d==90?"Góc vuông":"Góc không vuông",["Góc vuông","Góc không vuông"]]},["Dùng ê ke vẽ một góc vuông đỉnh O, cạnh OA và OB.","Vẽ hình chữ nhật ABCD và ghi tên 4 góc vuông."]],
@@ -41,16 +42,19 @@ T.push(
 ["Làm tròn số","🎯",()=>{const a=R(1200,98000),[k,n]=pick([[10,"chục"],[100,"trăm"],[1000,"nghìn"]]),x=Math.round(a/k)*k;return[big("🎯"),`Làm tròn ${a} đến hàng ${n}`,x,[x,x+k,x-k,x+2*k]]},["Làm tròn 36 482 đến hàng chục, trăm, nghìn.","Trường có 1 268 học sinh. Làm tròn đến hàng trăm là bao nhiêu?"]],
 ["Chữ số La Mã","🏛️",()=>{const n=R(1,20),s=["X".repeat(n/10|0),["","I","II","III","IV","V","VI","VII","VIII","IX"][n%10]].join("");return[big(s),"Số La Mã này là số mấy?",n]},["Viết bằng số La Mã: 4, 9, 14, 19, 20.","Vẽ đồng hồ chữ số La Mã chỉ 3 giờ."]],
 ["Biểu thức số","🧠",()=>{const a=R(2,9),b=R(2,9),c=R(10,50),k=R(0,1);return[big("🧠"),k?`${c} + ${a} × ${b} = ?`:`(${c} − ${a}) × ${b} = ?`,k?c+a*b:(c-a)*b]},["Tính: 125 − 45 : 5; (36 + 18) : 6.","Viết biểu thức rồi tính: lấy 8 nhân 7 rồi trừ 19."]],
-["Đo lường","🌡️",()=>{const n=R(2,9),[f,t,k]=pick([["cm","mm",10],["kg","g",1000],["l","ml",1000],["m","cm",100]]),x=n*k;return[big("📏⚖️🥛"),`${n} ${f} = ? ${t}`,x,[x,x*10,x/10,x+100]]},["Chai có 750 ml nước, rót ra 2 cốc, mỗi cốc 200 ml. Còn lại bao nhiêu?","Gói kẹo 250 g. 4 gói nặng bao nhiêu gam, bằng mấy kg?"]],
+["mm, g, ml, nhiệt độ","🌡️",()=>{if(!R(0,3)){const[q,a]=pick([["Nhiệt độ cơ thể người khỏe mạnh khoảng bao nhiêu?","37°C"],["Nước đá đang tan ở bao nhiêu độ?","0°C"],["Nước đang sôi ở bao nhiêu độ?","100°C"]]);return[big("🌡️"),q,a,["0°C","20°C","37°C","100°C"]]}const[f,t,k]=pick([["cm","mm",10],["kg","g",1000],["l","ml",1000]]),n=k==1000?1:R(2,9),x=n*k;return[big("📏⚖️🥛"),`${n} ${f} = ? ${t}`,x,[x,x*10,x/10,x+100]]},["Chai có 750 ml nước, rót ra 2 cốc, mỗi cốc 200 ml. Còn lại bao nhiêu?","Gói kẹo 250 g. 4 gói nặng bao nhiêu gam, bằng mấy kg?"]],
 ["Tháng và năm","📅",()=>{const m=pick([1,3,4,5,6,7,8,9,10,11,12]);return[big("📅"),`Tháng ${m} có bao nhiêu ngày?`,[4,6,9,11].includes(m)?30:31,[28,29,30,31]]},["Kể tên các tháng có 31 ngày.","Hôm nay thứ Hai ngày 5. Thứ Hai tuần sau là ngày mấy? Giải thích."]],
 ["Bảng số liệu","📊",()=>{const v=[R(2,9),R(2,9),R(2,9)],k=R(0,1);return[["Mướp","Mun","Bông"].map((n,i)=>`${n}: ${"🐟".repeat(v[i])}`).join("<br>"),k?"Ba bạn câu được tất cả mấy con cá?":"Bạn nhiều nhất hơn bạn ít nhất mấy con?",k?v[0]+v[1]+v[2]:Math.max(...v)-Math.min(...v)]},["Đếm số sách, vở, bút trên bàn em rồi lập bảng số liệu.","Tung đồng xu 10 lần, ghi lại số lần ra mặt sấp và mặt ngửa."]],
 ["Toán giải hai bước","🧩",()=>{const a=R(12,40),k=R(2,4);return[big("🐱🔵"),`Mun có ${a} viên bi, Mướp có gấp ${k} lần Mun. Cả hai có mấy viên?`,a*(k+1)]},["Cửa hàng có 240 kg gạo, sáng bán 85 kg, chiều bán 67 kg. Còn lại bao nhiêu?","5 hộp có 40 cái bút. Hỏi 8 hộp như thế có bao nhiêu cái bút?"]],
-["Thử thách tổng hợp","🏆",()=>T[R(0,23)][2](),[]]);
-const N=["Nhân là cộng nhiều số bằng nhau: 4 × 3 = 4 + 4 + 4.","Đổi chỗ hai số trong phép nhân, kết quả không đổi.","Chia là phép ngược của nhân: 6 × 4 = 24 nên 24 : 6 = 4.","Muốn tìm 1/4 của một số, ta chia số đó cho 4.","Gấp lên thì nhân, giảm đi một số lần thì chia.","Số dư luôn bé hơn số chia.","Đặt tính thẳng hàng, nhân từ phải sang trái, nhớ cộng số nhớ.","Chu vi chữ nhật = (dài + rộng) × 2. Hình vuông = cạnh × 4.","Diện tích chữ nhật = dài × rộng. Hình vuông = cạnh × cạnh.","Kim ngắn chỉ giờ, kim dài chỉ phút. Mỗi số lớn cách nhau 5 phút.","Đặt các chữ số cùng hàng thẳng cột, tính từ phải sang trái.","Tiền Việt Nam tính bằng đồng. Cộng các tờ tiền để biết tổng.","Góc vuông kiểm tra bằng ê ke.","Trung điểm chia đoạn thẳng thành hai phần bằng nhau.","Khối lập phương và khối hộp chữ nhật có 6 mặt, 8 đỉnh, 12 cạnh.","Đường kính dài gấp 2 lần bán kính.","Số nhiều chữ số hơn thì lớn hơn; nếu bằng thì so từ hàng cao nhất.","Chữ số liền sau từ 5 trở lên thì làm tròn lên.","I = 1, V = 5, X = 10. IV = 4, IX = 9.","Trong ngoặc làm trước; nhân chia trước, cộng trừ sau.","1 cm = 10 mm, 1 kg = 1000 g, 1 l = 1000 ml. Nước đá tan ở 0°C.","1 năm có 12 tháng. Tháng 2 có 28 hoặc 29 ngày.","Đọc kỹ tên từng hàng rồi mới so sánh hay cộng.","Tìm điều chưa biết ở bước 1, rồi mới tính đáp số.","Trộn câu hỏi từ tất cả chủ đề."];
-const C=[["Chương 1 · Nhân và chia",[0,1,2,3,4]],["Chương 2 · Tính và giải toán",[5,6,19,23,20]],["Chương 3 · Hình học",[12,13,14,15,7,8]],["Chương 4 · Số lớn và đời sống",[16,17,18,10,11,9,21,22]]];
+["Thử thách tổng hợp","🏆",()=>T[pick(H1)][2](),[]]);
+const N=["Nhân là cộng nhiều số bằng nhau: 4 × 3 = 4 + 4 + 4.","Đổi chỗ hai số trong phép nhân, kết quả không đổi.","Chia là phép ngược của nhân: 6 × 4 = 24 nên 24 : 6 = 4.","Muốn tìm 1/4 của một số, ta chia số đó cho 4.","Gấp lên thì nhân, giảm đi thì chia. Số lớn gấp mấy lần số bé: lấy số lớn chia số bé.","Số dư luôn bé hơn số chia.","Đặt tính thẳng hàng, nhân từ phải sang trái, nhớ cộng số nhớ.","Chu vi chữ nhật = (dài + rộng) × 2. Hình vuông = cạnh × 4.","Diện tích chữ nhật = dài × rộng. Hình vuông = cạnh × cạnh.","Kim ngắn chỉ giờ, kim dài chỉ phút. Mỗi số lớn cách nhau 5 phút.","Đặt các chữ số cùng hàng thẳng cột, tính từ phải sang trái.","Tiền Việt Nam tính bằng đồng. Cộng các tờ tiền để biết tổng.","Góc vuông kiểm tra bằng ê ke.","Trung điểm chia đoạn thẳng thành hai phần bằng nhau.","Khối lập phương và khối hộp chữ nhật có 6 mặt, 8 đỉnh, 12 cạnh.","Đường kính dài gấp 2 lần bán kính.","Số nhiều chữ số hơn thì lớn hơn; nếu bằng thì so từ hàng cao nhất.","Chữ số liền sau từ 5 trở lên thì làm tròn lên.","I = 1, V = 5, X = 10. IV = 4, IX = 9.","Trong ngoặc làm trước; nhân chia trước, cộng trừ sau.","1 cm = 10 mm, 1 kg = 1000 g, 1 l = 1000 ml. Nước đá tan ở 0°C.","1 năm có 12 tháng. Tháng 2 có 28 hoặc 29 ngày.","Đọc kỹ tên từng hàng rồi mới so sánh hay cộng.","Tìm điều chưa biết ở bước 1, rồi mới tính đáp số.","Trộn câu hỏi từ tất cả chủ đề."];
+const C=[["Chủ đề 1 · Ôn tập và bổ sung",[30,31,0]],["Chủ đề 2 · Bảng nhân, bảng chia",[1,2,3]],["Chủ đề 3 · Hình phẳng, hình khối",[13,15,12,14]],["Chủ đề 4 · Nhân, chia trong phạm vi 100",[32,4,5,23]],["Chủ đề 5 · Độ dài, khối lượng, dung tích, nhiệt độ",[20]],["Chủ đề 6 · Nhân, chia trong phạm vi 1000",[6,19]]];
+const C2=[["Số đến 100 000",[16,17,18,10]],["Chu vi, diện tích",[7,8]],["Thời gian, tiền, số liệu",[9,21,11,22]]];
 const star=i=>D.best[i]>=90?3:D.best[i]>=70?2:D.best[i]>=50?1:0;
-function home(){const ids=C.flatMap(c=>c[1]),n=ids.filter(star).length,s=ids.reduce((a,i)=>a+star(i),0);
- return`<div class="card"><h2>${s<12?"🐱 Mèo tập đếm":s<36?"😺 Mèo tính nhanh":s<60?"😸 Mèo thông thái":"😻 Mèo giáo sư"}</h2><progress max="24" value="${n}"></progress><p>${n}/24 chủ đề · ${s}/72 ⭐</p>${B("topic",24,"🏆 Thử thách tổng hợp","go")}</div>`+`<h2>📝 Luyện thi 50 bài</h2><div class="tiles">`+[25,26,27,28,29].map(i=>B("topic",i,`<span>📝</span><b>${T[i][0]}</b><br>${D.best[i]!=null?D.best[i]+"%":"Chưa làm"}`)).join("")+`</div>`+C.map(([t,l])=>`<h2>${t}</h2>`+`<div class="tiles">`+l.map(i=>B("topic",i,`<span>${T[i][1]}</span><b>${T[i][0]}</b><br>${"⭐".repeat(star(i))||"☆☆☆"}`)).join("")+`</div>`).join("")}
+const tile=i=>B("topic",i,`<span>${T[i][1]}</span><b>${T[i][0]}</b><br>${"⭐".repeat(star(i))||"☆☆☆"}`);
+const group=C=>C.map(([t,l])=>`<h2>${t}</h2><div class="tiles">${l.map(tile).join("")}</div>`).join("");
+function home(){const n=H1.filter(star).length,s=H1.reduce((a,i)=>a+star(i),0),m=H1.length;
+ return`<div class="card"><h2>${s<m/2?"🐱 Mèo tập đếm":s<m*1.5?"😺 Mèo tính nhanh":s<m*2.5?"😸 Mèo thông thái":"😻 Mèo giáo sư"}</h2><progress max="${m}" value="${n}"></progress><p>Học kì 1: ${n}/${m} chủ đề · ${s}/${m*3} ⭐</p></div><h2>📘 Toán 3, tập một</h2>`+group(C)+`<h2>Chủ đề 7 · Ôn tập học kì 1</h2>${B("topic",24,"🏆 Thử thách tổng hợp","go")}<div class="tiles">`+[25,26,27,28,29].map(i=>B("topic",i,`<span>📝</span><b>${T[i][0]}</b><br>${D.best[i]!=null?D.best[i]+"%":"Chưa làm"}`)).join("")+`</div><h2>📗 Học kì 2 (học sau)</h2>`+group(C2)}
 const DE=`6 × 7 = ?|42
 8 × 9 = ?|72
 54 : 6 = ?|9
@@ -60,7 +64,7 @@ Gấp 8 lên 4 lần được bao nhiêu?|32
 36 : 5 dư bao nhiêu?|1
 Mỗi hộp có 4 cái bánh. 9 hộp có mấy cái?|36
 Số dư lớn nhất khi chia cho 7 là mấy?|6
-x × 6 = 48. x = ?|8
+? × 6 = 48|8
 
 214 × 3 = ?|642
 105 × 6 = ?|630
@@ -73,39 +77,44 @@ Mỗi xe chở 8 người. 50 người cần ít nhất mấy xe?|7
 Lan có 15 tem, Mai có gấp 3 lần Lan. Cả hai có mấy tem?|60
 7 gói kẹo nặng 700 g. 3 gói nặng mấy gam?|300
 
-Chu vi hình vuông cạnh 8 cm là mấy cm?|32
-Chu vi hình chữ nhật dài 12 cm, rộng 5 cm là mấy cm?|34
-Diện tích hình chữ nhật dài 9 cm, rộng 4 cm là mấy cm²?|36
-Diện tích hình vuông cạnh 7 cm là mấy cm²?|49
 Bán kính 6 cm thì đường kính mấy cm?|12
+Đường kính 14 cm thì bán kính mấy cm?|7
 AB = 18 cm, M là trung điểm. AM = ? cm|9
 Khối hộp chữ nhật có mấy cạnh?|12
+Khối lập phương có mấy mặt?|6
 Hình vuông có mấy góc vuông?|4
-Hình vuông có chu vi 36 cm. Cạnh dài mấy cm?|9
-Hình vuông có chu vi 20 cm. Diện tích là mấy cm²?|25
+Hình tam giác có mấy đỉnh?|3
+Hình tứ giác có mấy cạnh?|4
+3 cm = ? mm|30
+1 kg = ? g|1000
 
-Số liền sau của 39 999 là?|40000
-Số nào lớn nhất?|45 210|45 120|44 999
-23 456 + 31 223 = ?|54679
-70 000 − 25 000 = ?|45000
-Làm tròn 36 482 đến hàng nghìn|36000
-Số La Mã XIV là số nào?|14
-Chọn dấu: 9 999 … 10 000|<|>|=
-1 km = ? m|1000
-2 kg = ? g|2000
-Số gồm 5 chục nghìn, 3 trăm, 8 đơn vị là?|50308
-
-1 giờ = ? phút|60
-Tháng 4 có bao nhiêu ngày?|30
-Từ 7 giờ 15 đến 7 giờ 50 là mấy phút?|35
-Mua 3 quyển vở, mỗi quyển 6 000 đồng. Trả mấy đồng?|18000
-Có 50 000 đồng, tiêu 32 000 đồng. Còn mấy đồng?|18000
+352 + 429 = ?|781
+900 − 275 = ?|625
+? + 130 = 500|370
+? : 4 = 9|36
+24 × 3 = ?|72
+85 : 5 = ?|17
+48 gấp mấy lần 6?|8
 1 l = ? ml|1000
-Thứ Ba là ngày 10. Thứ Ba tuần sau là ngày mấy?|17
-Chia đều 72 quả cam vào 8 rổ. Mỗi rổ mấy quả?|9
-3 m 5 cm = ? cm|305
-Tổ 1 trồng 27 cây, tổ 2 trồng bằng 1/3 tổ 1. Cả hai trồng mấy cây?|36`.split("\n\n").map(d=>d.split("\n"));
+460 mm + 120 mm = ? mm|580
+Giảm 56 đi 7 lần được bao nhiêu?|8
+
+132 × 4 = ?|528
+728 : 7 = ?|104
+12 × 4 + 37 = ?|85
+600 g + 400 g bằng mấy kg?|1
+Nước đá đang tan ở mấy độ C?|0
+Can có 10 l dầu. 7 can như thế có mấy lít?|70
+Thùng có 120 l, lấy ra 70 l. Còn mấy lít?|50
+Lớp có 31 bạn, mỗi bàn 2 bạn. Cần ít nhất mấy bàn?|16
+Chọn dấu: 1 l … 999 ml|>|<|=
+Có 45 quả cam, biếu 1/9 số cam. Còn lại mấy quả?|40`.split("\n\n").map(d=>d.split("\n"));
 DE.forEach((d,k)=>{T.push(["Đề thi "+(k+1),"📝",()=>{const[q,a,...w]=d[Z.i].split("|");return["📝",esc(q),w.length?a:+a,w.length?[a,...w]:null]},[]]);N.push("10 câu ôn thi. Đọc kỹ đề rồi mới chọn nhé!")});
+T.push(
+["Ôn số, cộng trừ đến 1000","🔢",()=>{const k=R(0,2),a=R(200,700),b=R(101,299);if(k==2){const h=R(1,9),c=R(0,9),d=R(0,9);return["🔢",`Số gồm ${h} trăm, ${c} chục, ${d} đơn vị là số nào?`,h*100+c*10+d]}return["🔢",`${a} ${k?"+":"−"} ${b} = ?`,k?a+b:a-b]},["Đặt tính rồi tính: 356 + 427; 802 − 265.","Khối Ba có 245 học sinh, khối Bốn nhiều hơn 38 bạn. Khối Bốn có bao nhiêu học sinh?"]],
+["Tìm số chưa biết","❓",()=>{const k=R(0,3),a=R(2,9),b=R(2,9),c=R(20,90),d=R(100,400);return["❓",[`? + ${c} = ${c+d}`,`? − ${c} = ${d}`,`? × ${a} = ${a*b}`,`? : ${a} = ${b}`][k],[d,c+d,b,a*b][k]]},["Tìm số hạng: ? + 125 = 340. Trình bày cách làm.","Một số chia cho 6 được 8. Tìm số đó."]],
+["Nhân, chia số hai chữ số","✖️",()=>{const b=R(2,6),a=R(11,Math.floor(99/b)),k=R(0,1);return["✖️",k?`${a} × ${b} = ?`:`${a*b} : ${b} = ?`,k?a*b:a]},["Đặt tính rồi tính: 27 × 3; 84 : 4; 76 : 5.","Mỗi hộp có 24 bút màu. 4 hộp có bao nhiêu bút màu?"]]);
+N.push("Đọc, viết số theo trăm, chục, đơn vị. Đặt tính thẳng cột rồi tính từ phải sang trái.","Số hạng = tổng trừ số hạng kia. Số bị trừ = hiệu cộng số trừ. Thừa số = tích chia thừa số kia. Số bị chia = thương nhân số chia.","Nhân: tính từ hàng đơn vị, nhớ cộng số nhớ. Chia: tính từ hàng chục trước.");
 let D,view="home",u,Z,photo="",imgs={},busy=false;
 async function api(p,b){const r=await fetch("/api/math"+p,b?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}:{});if(r.status==401){location="/";throw Error()}const j=await r.json();if(!r.ok)throw Error(j.error||"Lỗi");return j}
 const fail=()=>alert("Chưa gửi được, kiểm tra mạng rồi thử lại nhé.");
@@ -113,12 +122,12 @@ const load=async()=>{D=await api("");draw()};
 const B=(a,v,t,c="")=>`<button class="${c}" data-a="${a}" data-v="${v}">${t}</button>`;
 function question(){const[pic,q,ans,op]=T[u][2](),s=String(ans),o=new Set(op?op.map(String):[s]);for(let i=0;!op&&o.size<4&&i<60;i++)o.add(s[1]=="/"?"1/"+R(2,9):s.includes("giờ")?`${R(1,12)} giờ ${R(1,11)*5} phút`:String(Math.max(0,ans+pick([-10,-3,-2,-1,1,2,3,10]))));Z.q={pic,q,ans:s,input:!op&&typeof ans=="number"&&Z.i%3==2,o:[...o].sort(()=>Math.random()-.5)};Z.done=""}
 const work=w=>`<div class="card">${new Date(w.t).toLocaleString("vi-VN")}<p>${esc(w.q)}</p>${imgs[w.t]?`<img alt="Bài làm" src="${imgs[w.t]}">`:B("img",w.t,"🖼️ Xem ảnh")}<p><b>${w.score!=null?`Điểm: ${w.score}/10 ${esc(w.note||"")}`:"⏳ Chờ chấm"}</b></p>${D.role=="admin"?`<select id="s${w.t}" aria-label="Điểm"><option value="">Chọn điểm</option>${[10,9,8,7,6,5,4,3,2,1,0].map(n=>`<option ${n==w.score?"selected":""}>${n}</option>`).join("")}</select><input id="n${w.t}" placeholder="Lời nhận xét" value="${esc(w.note||"")}">${B("grade",w.t,"Chấm","go")}`:""}</div>`;
-function report(){const L=D.log,ids=C.flatMap(c=>c[1]),name=i=>T[i]?T[i][0]:"?",avg=a=>a.length?Math.round(a.reduce((s,x)=>s+x,0)/a.length*10)/10:null;
+function report(){const L=D.log,ids=H1,all=[...C,...C2].flatMap(c=>c[1]),name=i=>T[i]?T[i][0]:"?",avg=a=>a.length?Math.round(a.reduce((s,x)=>s+x,0)/a.length*10)/10:null;
  const days=new Set(L.filter(x=>Date.now()-x.t<6048e5).map(x=>new Date(x.t).toDateString())).size,wait=D.works.filter(w=>w.score==null),done=D.works.filter(w=>w.score!=null);
  const p=avg(L.map(x=>x.p)),g=avg(done.map(w=>w.score));
- const topics=[...ids,24,25,26,27,28,29].map(i=>{const l=L.filter(x=>x.id==i),b=D.best[i];return`<p style="margin:12px 0 0"><b>${name(i)}</b><br><small>${b==null?"Chưa học":`Cao nhất ${+b}% · ${l.length} lượt${l.length?" · gần nhất "+new Date(l[0].t).toLocaleDateString("vi-VN"):""}`}</small></p><div class="bar"><i style="width:${+b||0}%"></i></div>`}).join("");
+ const topics=[...all,24,25,26,27,28,29].map(i=>{const l=L.filter(x=>x.id==i),b=D.best[i];return`<p style="margin:12px 0 0"><b>${name(i)}</b><br><small>${b==null?"Chưa học":`Cao nhất ${+b}% · ${l.length} lượt${l.length?" · gần nhất "+new Date(l[0].t).toLocaleDateString("vi-VN"):""}`}</small></p><div class="bar"><i style="width:${+b||0}%"></i></div>`}).join("");
  const history=L.slice(0,30).map(x=>`<details><summary>${new Date(x.t).toLocaleString("vi-VN")}<br>${name(x.id)}: <b>${+x.p}%</b>${x.min?`, ${+x.min} phút`:""} ▾</summary>${!x.w?"<p>Lượt cũ, chưa lưu câu sai.</p>":x.w.length?x.w.map(([q,a,c])=>`<p>${esc(q)}<br>Bé trả lời: <b>${esc(a)}</b> · Đáp án: <b>${esc(c)}</b></p>`).join(""):"<p>Đúng hết 🎉</p>"}</details>`).join("<hr>");
- return`<div class="card">${B("reload","","↻ Làm mới")}<p><b>${ids.filter(star).length}/24</b> chủ đề đã đạt · <b>${ids.reduce((s,i)=>s+star(i),0)}/72</b> ⭐<br>Điểm luyện tập trung bình: <b>${p==null?"chưa có":p+"%"}</b><br>Số ngày học trong 7 ngày qua: <b>${days}</b><br>Tự luận: <b>${wait.length}</b> bài chờ chấm, điểm trung bình <b>${g==null?"chưa có":g}</b></p></div>
+ return`<div class="card">${B("reload","","↻ Làm mới")}<p>Học kì 1: <b>${ids.filter(star).length}/${ids.length}</b> chủ đề đã đạt · <b>${ids.reduce((s,i)=>s+star(i),0)}/${ids.length*3}</b> ⭐<br>Điểm luyện tập trung bình: <b>${p==null?"chưa có":p+"%"}</b><br>Số ngày học trong 7 ngày qua: <b>${days}</b><br>Tự luận: <b>${wait.length}</b> bài chờ chấm, điểm trung bình <b>${g==null?"chưa có":g}</b></p></div>
  <h2>Chờ chấm</h2>${wait.map(work).join("")||'<div class="card">Không có bài mới</div>'}
  <h2>Lịch sử luyện tập</h2><div class="card">${history||"Bé chưa làm xong lượt nào"}</div>
  <h2>Từng chủ đề</h2><div class="card">${topics}</div>
