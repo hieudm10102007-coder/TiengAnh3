@@ -83,7 +83,8 @@ const done=()=>Object.values(S.best).filter(p=>p>=50).length;
 const esc=x=>String(x).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const stars=p=>p>=90?3:p>=70?2:p>=50?1:0;
-const say=t=>{try{speechSynthesis.cancel();const m=new SpeechSynthesisUtterance(t);m.lang="en-US";m.rate=.75;speechSynthesis.speak(m)}catch(e){}};
+const player=new Audio(),tts=t=>{try{speechSynthesis.cancel();const m=new SpeechSynthesisUtterance(t);m.lang="en-US";m.rate=.75;speechSynthesis.speak(m)}catch(e){}};
+const say=t=>{player.onerror=()=>tts(t);player.src="/am?t="+encodeURIComponent(t);player.play().catch(e=>{if(e.name!="AbortError")tts(t)})};
 const open=i=>i==0||P[i].n<=S.open||S.best[P[i-1].id]>=50;
 const B=(a,v,t,c="",x="")=>`<button class="${c}" data-a="${a}" data-v="${esc(v)}" ${x}>${t}</button>`;
 async function api(path,body){const r=await fetch("/api/"+path,body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{});const j=await r.json().catch(()=>({}));if(r.status==401&&path!="login"){role="";view="login";throw Error("401")}if(!r.ok)throw Error(j.error||"Lỗi máy chủ");return j}
@@ -99,7 +100,7 @@ function render(){
   P.forEach((u,i)=>{if(i==0)h+="<h2>🐾 Học kì 1</h2>";if(u.id=="u11")h+="<h2>🐾 Học kì 2</h2>";
    h+=B("unit",i,`<i>${!open(i)?"🔒":u.id[0]=="r"?"🎁":u.w[0][2]}</i><span><b>${u.id[0]=="u"?"Unit "+u.n+": ":""}${u.t}</b><br>${u.vi}<br>${"⭐".repeat(stars(S.best[u.id]||0))||"☆☆☆"}</span>`,"node",open(i)?"":"disabled")});
   h+=`<div class="row">${role=="admin"?B("admin","","🔑 Góc phụ huynh"):""}${B("pick","","🔁 Đổi môn")}${B("logout","","Đăng xuất")}</div>`}
- if(view=="learn"){const u=Q.u;h+=B("home","","🏠 Về vườn")+`<h1>${u.t}</h1><h2>${u.vi}</h2><div class="card">💡 <b>Ghi nhớ:</b> ${u.tip}</div><h2>📖 Từ vựng (${u.w.length})</h2><div class="grid">${u.w.map(w=>B("say",w[0],`<div class="big">${w[2]}</div><b>${w[0]}</b><br>${w[1]} 🔊`)).join("")}</div><h2>💬 Hội thoại</h2>${u.q.map(([q,a,vi])=>`<div class="card">${B("say",q,"🐱 "+q,"chat")}${B("say",a,"🐰 "+a,"chat me")}<small>${vi}</small></div>`).join("")}<h2>✏️ Mẫu câu</h2>${u.s.map(s=>`<div class="row">${B("say",s,"🔊 "+s)}</div>`).join("")}<div class="row">${B("start","","Làm 12 câu nhận sao","go")}</div>`}
+ if(view=="learn"){const u=Q.u;h+=B("home","","🏠 Về vườn")+`<h1>${u.t}</h1><h2>${u.vi}</h2><div class="card">💡 <b>Ghi nhớ:</b> ${u.tip}</div><h2>📖 Từ vựng (${u.w.length})</h2><div class="grid">${u.w.map(w=>B("say",w[0],`<div class="big">${w[2]}</div><b>${w[0]}</b><br>${w[1]} 🔊`)).join("")}</div><h2>💬 Hội thoại</h2>${u.q.map(([q,a,vi])=>`<div class="card">${B("say",q,"🐱 "+q,"chat")}${B("say",a,"🐰 "+a,"chat me")}<small>${vi}</small></div>`).join("")}<h2>✏️ Mẫu câu</h2>${u.s.map(s=>`<div class="row">${B("say",s,"🔊 "+s)}</div>`).join("")}<div class="row">${B("start","","Làm bài nhận sao","go")}</div>`}
  if(view=="quiz"){const q=Q.list[Q.i];h+=B("home","","🏠 Dừng")+`<div class="card"><p>Câu ${Q.i+1}/${Q.list.length}</p><div class="bar"><i style="width:${(Q.i+1)/Q.list.length*100}%"></i></div>`;
   if(q.k=="order")h+=`<h2>${q.sep?"Nghe rồi xếp câu":"Ghép chữ: "+q.w[2]+" "+q.w[1]}</h2><div class="row">${B("say",q.say,"🔊 Nghe")}</div><h2>${Q.pick.map(i=>q.o[i]).join(q.sep)||"…"}</h2><div class="row">${q.o.map((w,i)=>B("tok",i,w,"",Q.pick.includes(i)||Q.done?"disabled":"")).join("")}${Q.done?"":B("undo","","⌫ Xóa")}</div>`;
   else if(q.k=="reply")h+=`<h2>Chọn câu trả lời</h2><div class="row">${B("say",q.say,"🐱 "+q.say)}</div>${q.o.map(a=>`<div class="row">${B("ans",a,a,"",Q.done?"disabled":"")}</div>`).join("")}`;

@@ -90,5 +90,7 @@ $.onclick=async e=>{const el=e.target.closest("[data-a]");if(!el)return;const{a,
  if(a=="reset"){if(confirm("Xóa hết điểm và ảnh bài làm môn Toán?")){await api("/reset",{ok:1});imgs={};await load()}return}
  draw()};
 $.onchange=e=>{const f=e.target.files?.[0];if(!f)return;const i=new Image;i.onload=()=>{const k=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);photo=c.toDataURL("image/jpeg",.7);draw()};i.src=URL.createObjectURL(f)};
+let hold=0;$.oninput=()=>hold=Date.now()+120000;
+setInterval(()=>{if(D?.role=="admin"&&!document.hidden&&Date.now()>hold&&!document.querySelector("details[open]"))load().catch(()=>{})},15000);
 load().catch(()=>$.textContent="Chưa tải được, mở lại trang nhé.");
 </script></body></html>

@@ -12,6 +12,7 @@ if(E.DATABASE_URL){const{Pool}=require("pg"),db=new Pool({connectionString:E.DAT
  write=d=>db.query("insert into progress values(1,$1) on conflict(id) do update set data=$1",[JSON.stringify(d)]);
 }else{read=async()=>fs.existsSync("data.json")?JSON.parse(fs.readFileSync("data.json")):blank();write=async d=>fs.writeFileSync("data.json",JSON.stringify(d))}
 const acc={kid:[E.KID_USER,E.KID_PASS],admin:[E.ADMIN_USER,E.ADMIN_PASS]},fails=new Map();
+let clips;
 let seen={t:0,on:false,doing:""};
 const sign=(r,exp)=>crypto.createHmac("sha256",E.SESSION_SECRET+acc[r][1]).update(r+"."+exp).digest("hex");
 const hash=x=>crypto.createHash("sha256").update(String(x)).digest(),same=(a,b)=>crypto.timingSafeEqual(hash(a),hash(b));
@@ -29,6 +30,12 @@ http.createServer(async(q,res)=>{
   const im=q.method=="GET"&&/^\/anh\/(meo-[a-z]+)$/.exec(url);
   if(im){const f=fs.readdirSync(__dirname).find(f=>new RegExp("^"+im[1]+"\\.(png|jpe?g|webp|gif)$","i").test(f));if(!f){res.writeHead(404);return res.end()}
    const x=f.split(".").pop().toLowerCase();res.writeHead(200,{"Content-Type":"image/"+(x=="jpg"?"jpeg":x),"Cache-Control":"max-age=600"});return res.end(fs.readFileSync(__dirname+"/"+f))}
+  if(q.method=="GET"&&url=="/am"){clips??=JSON.parse(fs.readFileSync(__dirname+"/am-thanh.json"));
+   const t=new URL(q.url,"http://x").searchParams.get("t");if(!Object.hasOwn(clips,t)){res.writeHead(404);return res.end()}
+   const buf=Buffer.from(clips[t],"base64"),r=/^bytes=(\d+)-(\d*)$/.exec(q.headers.range||""),head={"Content-Type":"audio/mpeg","Accept-Ranges":"bytes","Cache-Control":"max-age=604800"};
+   if(r){const x=+r[1],z=r[2]?Math.min(+r[2],buf.length-1):buf.length-1;if(x>z){res.writeHead(416);return res.end()}
+    res.writeHead(206,{...head,"Content-Range":`bytes ${x}-${z}/${buf.length}`,"Content-Length":z-x+1});return res.end(buf.subarray(x,z+1))}
+   res.writeHead(200,{...head,"Content-Length":buf.length});return res.end(buf)}
   let b={};
   if(q.method=="POST"){if(!String(q.headers["content-type"]).startsWith("application/json"))return send(415,{});
    let s="";for await(const c of q){s+=c;if(s.length>(url=="/api/math/work"?3e6:1e4))return send(413,{})}b=JSON.parse(s||"{}")}

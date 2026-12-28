@@ -34,4 +34,4 @@ const ping=async()=>{if(typeof view!="undefined"&&view=="login"){document.getEle
   const a=j.ago,when=a==null?"chưa thấy bé vào web":a<60?"vừa mới thoát":a<3600?`hoạt động ${Math.floor(a/60)} phút trước`:`hoạt động ${Math.floor(a/3600)} giờ trước`;
   el.className=j.online?"on":"";el.querySelector("span").textContent=j.online?`Bé đang online\n${j.doing}`:`Bé đang offline\n${when}`;
  }catch(e){if(el){el.className="";el.querySelector("span").textContent="Mất kết nối, đang thử lại…"}}};
-setTimeout(ping,1500);setInterval(ping,10000);document.addEventListener("visibilitychange",ping);
+setTimeout(ping,1500);setInterval(ping,5000);document.addEventListener("click",()=>setTimeout(ping,400));document.addEventListener("visibilitychange",ping);
