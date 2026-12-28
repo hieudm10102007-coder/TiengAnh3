@@ -50,7 +50,62 @@ const N=["Nhân là cộng nhiều số bằng nhau: 4 × 3 = 4 + 4 + 4.","Đổ
 const C=[["Chương 1 · Nhân và chia",[0,1,2,3,4]],["Chương 2 · Tính và giải toán",[5,6,19,23,20]],["Chương 3 · Hình học",[12,13,14,15,7,8]],["Chương 4 · Số lớn và đời sống",[16,17,18,10,11,9,21,22]]];
 const star=i=>D.best[i]>=90?3:D.best[i]>=70?2:D.best[i]>=50?1:0;
 function home(){const ids=C.flatMap(c=>c[1]),n=ids.filter(star).length,s=ids.reduce((a,i)=>a+star(i),0);
- return`<div class="card"><h2>${s<12?"🐱 Mèo tập đếm":s<36?"😺 Mèo tính nhanh":s<60?"😸 Mèo thông thái":"😻 Mèo giáo sư"}</h2><progress max="24" value="${n}"></progress><p>${n}/24 chủ đề · ${s}/72 ⭐</p>${B("topic",24,"🏆 Thử thách tổng hợp","go")}</div>`+C.map(([t,l])=>`<h2>${t}</h2>`+`<div class="tiles">`+l.map(i=>B("topic",i,`<span>${T[i][1]}</span><b>${T[i][0]}</b><br>${"⭐".repeat(star(i))||"☆☆☆"}`)).join("")+`</div>`).join("")}
+ return`<div class="card"><h2>${s<12?"🐱 Mèo tập đếm":s<36?"😺 Mèo tính nhanh":s<60?"😸 Mèo thông thái":"😻 Mèo giáo sư"}</h2><progress max="24" value="${n}"></progress><p>${n}/24 chủ đề · ${s}/72 ⭐</p>${B("topic",24,"🏆 Thử thách tổng hợp","go")}</div>`+`<h2>📝 Luyện thi 50 bài</h2><div class="tiles">`+[25,26,27,28,29].map(i=>B("topic",i,`<span>📝</span><b>${T[i][0]}</b><br>${D.best[i]!=null?D.best[i]+"%":"Chưa làm"}`)).join("")+`</div>`+C.map(([t,l])=>`<h2>${t}</h2>`+`<div class="tiles">`+l.map(i=>B("topic",i,`<span>${T[i][1]}</span><b>${T[i][0]}</b><br>${"⭐".repeat(star(i))||"☆☆☆"}`)).join("")+`</div>`).join("")}
+const DE=`6 × 7 = ?|42
+8 × 9 = ?|72
+54 : 6 = ?|9
+63 : 7 = ?|9
+1/5 của 35 kg là mấy kg?|7
+Gấp 8 lên 4 lần được bao nhiêu?|32
+36 : 5 dư bao nhiêu?|1
+Mỗi hộp có 4 cái bánh. 9 hộp có mấy cái?|36
+Số dư lớn nhất khi chia cho 7 là mấy?|6
+x × 6 = 48. x = ?|8
+
+214 × 3 = ?|642
+105 × 6 = ?|630
+96 : 3 = ?|32
+845 : 5 = ?|169
+125 − 45 : 5 = ?|116
+(36 + 18) : 6 = ?|9
+Có 240 kg gạo, bán 1/4. Còn lại mấy kg?|180
+Mỗi xe chở 8 người. 50 người cần ít nhất mấy xe?|7
+Lan có 15 tem, Mai có gấp 3 lần Lan. Cả hai có mấy tem?|60
+7 gói kẹo nặng 700 g. 3 gói nặng mấy gam?|300
+
+Chu vi hình vuông cạnh 8 cm là mấy cm?|32
+Chu vi hình chữ nhật dài 12 cm, rộng 5 cm là mấy cm?|34
+Diện tích hình chữ nhật dài 9 cm, rộng 4 cm là mấy cm²?|36
+Diện tích hình vuông cạnh 7 cm là mấy cm²?|49
+Bán kính 6 cm thì đường kính mấy cm?|12
+AB = 18 cm, M là trung điểm. AM = ? cm|9
+Khối hộp chữ nhật có mấy cạnh?|12
+Hình vuông có mấy góc vuông?|4
+Hình vuông có chu vi 36 cm. Cạnh dài mấy cm?|9
+Hình vuông có chu vi 20 cm. Diện tích là mấy cm²?|25
+
+Số liền sau của 39 999 là?|40000
+Số nào lớn nhất?|45 210|45 120|44 999
+23 456 + 31 223 = ?|54679
+70 000 − 25 000 = ?|45000
+Làm tròn 36 482 đến hàng nghìn|36000
+Số La Mã XIV là số nào?|14
+Chọn dấu: 9 999 … 10 000|<|>|=
+1 km = ? m|1000
+2 kg = ? g|2000
+Số gồm 5 chục nghìn, 3 trăm, 8 đơn vị là?|50308
+
+1 giờ = ? phút|60
+Tháng 4 có bao nhiêu ngày?|30
+Từ 7 giờ 15 đến 7 giờ 50 là mấy phút?|35
+Mua 3 quyển vở, mỗi quyển 6 000 đồng. Trả mấy đồng?|18000
+Có 50 000 đồng, tiêu 32 000 đồng. Còn mấy đồng?|18000
+1 l = ? ml|1000
+Thứ Ba là ngày 10. Thứ Ba tuần sau là ngày mấy?|17
+Chia đều 72 quả cam vào 8 rổ. Mỗi rổ mấy quả?|9
+3 m 5 cm = ? cm|305
+Tổ 1 trồng 27 cây, tổ 2 trồng bằng 1/3 tổ 1. Cả hai trồng mấy cây?|36`.split("\n\n").map(d=>d.split("\n"));
+DE.forEach((d,k)=>{T.push(["Đề thi "+(k+1),"📝",()=>{const[q,a,...w]=d[Z.i].split("|");return["📝",esc(q),w.length?a:+a,w.length?[a,...w]:null]},[]]);N.push("10 câu ôn thi. Đọc kỹ đề rồi mới chọn nhé!")});
 let D,view="home",u,Z,photo="",imgs={},busy=false;
 async function api(p,b){const r=await fetch("/api/math"+p,b?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}:{});if(r.status==401){location="/";throw Error()}const j=await r.json();if(!r.ok)throw Error(j.error||"Lỗi");return j}
 const fail=()=>alert("Chưa gửi được, kiểm tra mạng rồi thử lại nhé.");
@@ -61,7 +116,7 @@ const work=w=>`<div class="card">${new Date(w.t).toLocaleString("vi-VN")}<p>${es
 function report(){const L=D.log,ids=C.flatMap(c=>c[1]),name=i=>T[i]?T[i][0]:"?",avg=a=>a.length?Math.round(a.reduce((s,x)=>s+x,0)/a.length*10)/10:null;
  const days=new Set(L.filter(x=>Date.now()-x.t<6048e5).map(x=>new Date(x.t).toDateString())).size,wait=D.works.filter(w=>w.score==null),done=D.works.filter(w=>w.score!=null);
  const p=avg(L.map(x=>x.p)),g=avg(done.map(w=>w.score));
- const topics=[...ids,24].map(i=>{const l=L.filter(x=>x.id==i),b=D.best[i];return`<p style="margin:12px 0 0"><b>${name(i)}</b><br><small>${b==null?"Chưa học":`Cao nhất ${+b}% · ${l.length} lượt${l.length?" · gần nhất "+new Date(l[0].t).toLocaleDateString("vi-VN"):""}`}</small></p><div class="bar"><i style="width:${+b||0}%"></i></div>`}).join("");
+ const topics=[...ids,24,25,26,27,28,29].map(i=>{const l=L.filter(x=>x.id==i),b=D.best[i];return`<p style="margin:12px 0 0"><b>${name(i)}</b><br><small>${b==null?"Chưa học":`Cao nhất ${+b}% · ${l.length} lượt${l.length?" · gần nhất "+new Date(l[0].t).toLocaleDateString("vi-VN"):""}`}</small></p><div class="bar"><i style="width:${+b||0}%"></i></div>`}).join("");
  const history=L.slice(0,30).map(x=>`<details><summary>${new Date(x.t).toLocaleString("vi-VN")}<br>${name(x.id)}: <b>${+x.p}%</b>${x.min?`, ${+x.min} phút`:""} ▾</summary>${!x.w?"<p>Lượt cũ, chưa lưu câu sai.</p>":x.w.length?x.w.map(([q,a,c])=>`<p>${esc(q)}<br>Bé trả lời: <b>${esc(a)}</b> · Đáp án: <b>${esc(c)}</b></p>`).join(""):"<p>Đúng hết 🎉</p>"}</details>`).join("<hr>");
  return`<div class="card">${B("reload","","↻ Làm mới")}<p><b>${ids.filter(star).length}/24</b> chủ đề đã đạt · <b>${ids.reduce((s,i)=>s+star(i),0)}/72</b> ⭐<br>Điểm luyện tập trung bình: <b>${p==null?"chưa có":p+"%"}</b><br>Số ngày học trong 7 ngày qua: <b>${days}</b><br>Tự luận: <b>${wait.length}</b> bài chờ chấm, điểm trung bình <b>${g==null?"chưa có":g}</b></p></div>
  <h2>Chờ chấm</h2>${wait.map(work).join("")||'<div class="card">Không có bài mới</div>'}
@@ -74,14 +129,14 @@ function draw(){let h=`<a class="back" href="/">🔁 Đổi môn</a>${view=="hom
  else{h+=B("home","","🏠 Về nhà mèo")+`<h2>${T[u][0]}</h2>`;
   if(view=="topic")h+=`<div class="card">💡 <b>Ghi nhớ:</b> ${N[u]}<br>${B("quiz","","🎯 Làm 10 câu","go")}</div>${T[u][3].length?"<h2>✍️ Tự luận</h2>":""}`+T[u][3].map((q,i)=>`<div class="card"><p>${q}</p>${B("write",i,"📷 Làm ra giấy và nộp")}</div>`).join("");
   if(view=="write")h+=`<div class="card"><p><b>${Z}</b></p><p>Làm bài ra giấy, ghi rõ lời giải rồi chụp thật rõ.</p><input type="file" accept="image/*" capture="environment" aria-label="Chụp bài làm">${photo?`<img alt="Ảnh sắp nộp" src="${photo}">${B("send","","💌 Gửi phụ huynh chấm","go")}`:""}</div>`;
-  if(view=="quiz")h+=Z.i<10?`<div class="card">Câu ${Z.i+1}/10<div class="bar"><i style="width:${Z.i*10+10}%"></i></div><div>${Z.q.pic}</div><h2>${Z.q.q}</h2>${Z.q.input?`<p>✏️ Tự điền đáp số</p><input id="in" inputmode="numeric" aria-label="Đáp số">${B("typed","","Trả lời","go")}`:Z.q.o.map(o=>B("ans",esc(o),esc(o))).join("")}${Z.done?`<div class="${Z.done.startsWith("Đúng")?"yes":"no"}">${Z.done.startsWith("Đúng")?pic("meo-dung","😻"):pic("meo-sai","😿")}</div><p>${Z.done}</p>${B("next","","Tiếp tục","go")}`:""}</div>`:`<div class="card">${pic("meo-thuong","😻")}<h1>${Z.n}/10</h1></div>`}
+  if(view=="quiz")h+=Z.i<10?`<div class="card">Câu ${Z.i+1}/10<div class="bar"><i style="width:${Z.i*10+10}%"></i></div><div>${Z.q.pic}</div><h2>${Z.q.q}</h2>${Z.q.input?`<p>✏️ Tự điền đáp số</p><input id="in" inputmode="numeric" aria-label="Đáp số">${B("typed","","Trả lời","go")}`:Z.q.o.map(o=>B("ans",esc(o),esc(o))).join("")}${Z.done?`<div class="${Z.done.startsWith("Đúng")?"yes":"no"}">${Z.done.startsWith("Đúng")?pic("meo-dung","😻"):pic("meo-sai","😿")}</div><p>${Z.done}</p>${B("next","","Tiếp tục","go")}`:""}</div>`:`<div class="card">${pic("meo-thuong","😻")}<h1>${Z.n}/10</h1>${(Z.w||[]).map(([q,a,c])=>`<p>${q}<br>Đáp án: <b>${esc(c)}</b></p>`).join("")}</div>`}
  paint($,h,view+(u??"")+(view=="quiz"?Z.i:""))}
 $.onclick=async e=>{const el=e.target.closest("[data-a]");if(!el)return;const{a,v}=el.dataset;
  if(a=="home"){view="home";return load()}if(a=="reload")return load();
  if(a=="topic"){u=+v;view="topic"}
  if(a=="quiz"){view="quiz";Z={i:0,n:0,w:[],t:Date.now()};question()}
  if(a=="ans"){if(Z.done)return;const ok=v==Z.q.ans;Z.n+=ok;if(!ok)Z.w.push([Z.q.q,v,Z.q.ans]);Z.done=ok?"Đúng rồi! 😻":"Đáp án: "+Z.q.ans+" 😿"}
- if(a=="typed"){const x=document.getElementById("in").value.replace(/\s/g,"");if(Z.done||!x)return;const ok=x==Z.q.ans;Z.n+=ok;if(!ok)Z.w.push([Z.q.q,x,Z.q.ans]);Z.done=ok?"Đúng rồi! 😻":"Đáp án: "+Z.q.ans+" 😿"}
+ if(a=="typed"){const x=document.getElementById("in").value.replace(/[\s.,]/g,"");if(Z.done||!x)return;const ok=x==Z.q.ans;Z.n+=ok;if(!ok)Z.w.push([Z.q.q,x,Z.q.ans]);Z.done=ok?"Đúng rồi! 😻":"Đáp án: "+Z.q.ans+" 😿"}
  if(a=="next"){if(++Z.i<10)question();else rain(["⭐","🐾","💙"]),api("/quiz",{id:u,p:Z.n*10,w:Z.w,min:Math.max(1,Math.round((Date.now()-Z.t)/6e4))}).catch(fail)}
  if(a=="write"){view="write";Z=T[u][3][v];photo=""}
  if(a=="send"){if(busy)return;busy=true;try{await api("/work",{q:Z,img:photo});alert("Đã gửi bài! 🐱");view="home";photo="";await load()}catch(x){fail()}busy=false;return}

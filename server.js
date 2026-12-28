@@ -54,7 +54,7 @@ http.createServer(async(q,res)=>{
   if(url.startsWith("/api/math"))return await require("./math")(url,b,role,send,new URL(q.url,"http://x").searchParams);
   if(url=="/api/me")return send(200,{role,data:await read()});
   if(url=="/api/result"&&role=="kid"){const{t,id,p,min,res:list}=b;
-   if(!/^(u([1-9]|1\d|20)|r[1-4])$/.test(id)||!(p>=0&&p<=100)||!(min>=1)||!(t>0&&t<4e12)||!Array.isArray(list))return send(400,{});
+   if(!/^(u([1-9]|1\d|20)|r[1-4]|t[1-5])$/.test(id)||!(p>=0&&p<=100)||!(min>=1)||!(t>0&&t<4e12)||!Array.isArray(list))return send(400,{});
    return send(200,await change(d=>{if(d.log.some(x=>x.t===t))return;
     d.best[id]=Math.max(+p,d.best[id]||0);d.log=[{t:+t,id,p:+p,min:+min},...d.log].slice(0,200);
     for(const[w,ok]of list.slice(0,40))if(/^[a-z' ]{1,30}$/i.test(w))d.miss[w]=Math.max(0,(Object.hasOwn(d.miss,w)?d.miss[w]:0)+(ok?-1:1));
