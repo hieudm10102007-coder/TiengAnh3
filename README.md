@@ -1,12 +1,16 @@
-# Vườn Mèo Tiếng Anh 3
+# Vườn Mèo lớp 3: Tiếng Anh (hồng) + Toán (xanh)
 
-1. **Database:** tạo project miễn phí ở neon.com (chọn Singapore), copy connection string.
-2. **GitHub:** New repository (chọn Private) → *uploading an existing file* → kéo cả 5 file vào → Commit.
-3. **Render:** New → Blueprint → chọn repo. Điền:
-   - `DATABASE_URL`: chuỗi ở bước 1
-   - `KID_USER`, `KID_PASS`: tài khoản của bé
-   - `ADMIN_USER`, `ADMIN_PASS`: tài khoản phụ huynh (khác tên, mật khẩu dài)
-4. Mở link `.onrender.com`. Đăng nhập admin, chọn "Mở khóa sẵn đến" đúng Unit bé đang học.
+| File | Nhiệm vụ |
+|---|---|
+| index.html | Đăng nhập, chọn môn, Tiếng Anh |
+| toan.html | Toán, nộp ảnh tự luận, chấm bài |
+| server.js | Máy chủ, tài khoản, dữ liệu Tiếng Anh |
+| math.js | Dữ liệu và ảnh bài làm môn Toán |
+| package.json, render.yaml | Cấu hình chạy trên Render |
 
-Gói free của Render ngủ sau 15 phút không dùng, lần mở đầu chờ khoảng 1 phút.
-Đừng ghi mật khẩu vào file trong repo.
+## Cập nhật
+GitHub → Add file → Upload files → kéo các file vào (ngoài cùng của repo, giữ đúng tên) → Commit → Render deploy.
+
+## Biến môi trường trên Render
+DATABASE_URL (Neon), KID_USER, KID_PASS, ADMIN_USER, ADMIN_PASS, SESSION_SECRET.
+Không ghi mật khẩu vào file trong repo.
