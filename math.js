@@ -9,4 +9,5 @@ module.exports=async(url,b,role,send,query)=>{
  if(url=="/api/math/work"&&role=="kid"&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(b.img)){const t=Date.now();await put(t,{t,q:String(b.q).slice(0,300),img:b.img});return send(200,{})}
  if(url=="/api/math/grade"&&role=="admin"&&Number.isInteger(b.score)&&b.score>=0&&b.score<=10){await Q("update math set data=data||$2 where id=$1",[+b.t,JSON.stringify({score:b.score,note:String(b.note).slice(0,300)})]);return send(200,{})}
  if(url=="/api/math/reset"&&role=="admin"&&b.ok){await Q("delete from math");return send(200,{})}
+ if(url=="/api/math/del"&&(role=="kid"||role=="admin")&&+b.t>0){const r=await Q("delete from math where id=$1 and ($2 or data->>'score' is null) returning id",[+b.t,role=="admin"]);return r.length?send(200,{}):send(400,{error:"Không xoá được bài này"})}
  send(400,{error:"Yêu cầu không hợp lệ"})};
