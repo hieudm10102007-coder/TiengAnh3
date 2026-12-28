@@ -12,6 +12,7 @@ if(E.DATABASE_URL){const{Pool}=require("pg"),db=new Pool({connectionString:E.DAT
  write=d=>db.query("insert into progress values(1,$1) on conflict(id) do update set data=$1",[JSON.stringify(d)]);
 }else{read=async()=>fs.existsSync("data.json")?JSON.parse(fs.readFileSync("data.json")):blank();write=async d=>fs.writeFileSync("data.json",JSON.stringify(d))}
 const acc={kid:[E.KID_USER,E.KID_PASS],admin:[E.ADMIN_USER,E.ADMIN_PASS]},fails=new Map();
+let seen={t:0,on:false,doing:""};
 const sign=(r,exp)=>crypto.createHmac("sha256",E.SESSION_SECRET+acc[r][1]).update(r+"."+exp).digest("hex");
 const hash=x=>crypto.createHash("sha256").update(String(x)).digest(),same=(a,b)=>crypto.timingSafeEqual(hash(a),hash(b));
 const who=q=>{const m=/(?:^|; )s=(kid|admin)\.(\d+)\.(\w+)/.exec(q.headers.cookie||"");return m&&+m[2]>Date.now()&&same(m[3],sign(m[1],m[2]))?m[1]:null};
@@ -39,6 +40,10 @@ http.createServer(async(q,res)=>{
    const exp=Date.now()+180*864e5;return send(200,{role},{"Set-Cookie":cookie(`${role}.${exp}.${sign(role,exp)}`,15552000)})}
   if(url=="/api/logout")return send(200,{},{"Set-Cookie":cookie("",0)});
   const role=who(q);if(!role)return send(401,{});
+  if(url=="/api/ping"&&q.method=="POST"){
+   if(role=="kid"){seen={t:Date.now(),on:!b.away,doing:String(b.doing||"").slice(0,120)};return send(200,{})}
+   const ago=seen.t?Math.round((Date.now()-seen.t)/1000):null;
+   return send(200,{online:seen.on&&ago<30,ago,doing:seen.doing})}
   if(url.startsWith("/api/math"))return await require("./math")(url,b,role,send,new URL(q.url,"http://x").searchParams);
   if(url=="/api/me")return send(200,{role,data:await read()});
   if(url=="/api/result"&&role=="kid"){const{t,id,p,min,res:list}=b;

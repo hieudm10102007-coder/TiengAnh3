@@ -58,8 +58,18 @@ const load=async()=>{D=await api("");draw()};
 const B=(a,v,t,c="")=>`<button class="${c}" data-a="${a}" data-v="${v}">${t}</button>`;
 function question(){const[pic,q,ans,op]=T[u][2](),s=String(ans),o=new Set(op?op.map(String):[s]);for(let i=0;!op&&o.size<4&&i<60;i++)o.add(s[1]=="/"?"1/"+R(2,9):s.includes("giờ")?`${R(1,12)} giờ ${R(1,11)*5} phút`:String(Math.max(0,ans+pick([-10,-3,-2,-1,1,2,3,10]))));Z.q={pic,q,ans:s,input:!op&&typeof ans=="number"&&Z.i%3==2,o:[...o].sort(()=>Math.random()-.5)};Z.done=""}
 const work=w=>`<div class="card">${new Date(w.t).toLocaleString("vi-VN")}<p>${esc(w.q)}</p>${imgs[w.t]?`<img alt="Bài làm" src="${imgs[w.t]}">`:B("img",w.t,"🖼️ Xem ảnh")}<p><b>${w.score!=null?`Điểm: ${w.score}/10 ${esc(w.note||"")}`:"⏳ Chờ chấm"}</b></p>${D.role=="admin"?`<select id="s${w.t}" aria-label="Điểm"><option value="">Chọn điểm</option>${[10,9,8,7,6,5,4,3,2,1,0].map(n=>`<option ${n==w.score?"selected":""}>${n}</option>`).join("")}</select><input id="n${w.t}" placeholder="Lời nhận xét" value="${esc(w.note||"")}">${B("grade",w.t,"Chấm","go")}`:""}</div>`;
+function report(){const L=D.log,ids=C.flatMap(c=>c[1]),name=i=>T[i]?T[i][0]:"?",avg=a=>a.length?Math.round(a.reduce((s,x)=>s+x,0)/a.length*10)/10:null;
+ const days=new Set(L.filter(x=>Date.now()-x.t<6048e5).map(x=>new Date(x.t).toDateString())).size,wait=D.works.filter(w=>w.score==null),done=D.works.filter(w=>w.score!=null);
+ const p=avg(L.map(x=>x.p)),g=avg(done.map(w=>w.score));
+ const topics=[...ids,24].map(i=>{const l=L.filter(x=>x.id==i),b=D.best[i];return`<p style="margin:12px 0 0"><b>${name(i)}</b><br><small>${b==null?"Chưa học":`Cao nhất ${+b}% · ${l.length} lượt${l.length?" · gần nhất "+new Date(l[0].t).toLocaleDateString("vi-VN"):""}`}</small></p><div class="bar"><i style="width:${+b||0}%"></i></div>`}).join("");
+ const history=L.slice(0,30).map(x=>`<details><summary>${new Date(x.t).toLocaleString("vi-VN")}<br>${name(x.id)}: <b>${+x.p}%</b>${x.min?`, ${+x.min} phút`:""} ▾</summary>${!x.w?"<p>Lượt cũ, chưa lưu câu sai.</p>":x.w.length?x.w.map(([q,a,c])=>`<p>${esc(q)}<br>Bé trả lời: <b>${esc(a)}</b> · Đáp án: <b>${esc(c)}</b></p>`).join(""):"<p>Đúng hết 🎉</p>"}</details>`).join("<hr>");
+ return`<div class="card">${B("reload","","↻ Làm mới")}<p><b>${ids.filter(star).length}/24</b> chủ đề đã đạt · <b>${ids.reduce((s,i)=>s+star(i),0)}/72</b> ⭐<br>Điểm luyện tập trung bình: <b>${p==null?"chưa có":p+"%"}</b><br>Số ngày học trong 7 ngày qua: <b>${days}</b><br>Tự luận: <b>${wait.length}</b> bài chờ chấm, điểm trung bình <b>${g==null?"chưa có":g}</b></p></div>
+ <h2>Chờ chấm</h2>${wait.map(work).join("")||'<div class="card">Không có bài mới</div>'}
+ <h2>Lịch sử luyện tập</h2><div class="card">${history||"Bé chưa làm xong lượt nào"}</div>
+ <h2>Từng chủ đề</h2><div class="card">${topics}</div>
+ <h2>Bài đã chấm</h2>${done.map(work).join("")||'<div class="card">Chưa có</div>'}${B("reset","","🗑️ Xóa dữ liệu Toán")}`}
 function draw(){let h=`<a class="back" href="/">🔁 Đổi môn</a>${view=="home"?pic("meo-toan","🐱"):""}<h1>🐱💙 Mèo Xanh Học Toán 3</h1>`;
- if(D.role=="admin")h+=`<div class="card">${B("reload","","↻ Làm mới")}<p><b>${D.works.filter(w=>w.score==null).length}</b> bài chờ chấm</p></div>${D.works.map(work).join("")}<h2>Cần ôn thêm</h2><div class="card">${Object.entries(D.best).filter(x=>x[1]<70).map(([i,p])=>`${T[i][0]}: ${+p}%`).join("<br>")||"Chưa phát hiện chủ đề yếu"}<p>Số ngày học trong 7 ngày qua: <b>${new Set(D.log.filter(x=>Date.now()-x.t<6048e5).map(x=>new Date(x.t).toDateString())).size}</b></p></div><h2>Luyện tập gần đây</h2><div class="card">${D.log.slice(0,20).map(x=>`${new Date(x.t).toLocaleString("vi-VN")}: ${T[x.id][0]} <b>${x.p}%</b>`).join("<br>")||"Chưa có"}</div>${B("reset","","🗑️ Xóa dữ liệu Toán")}`;
+ if(D.role=="admin")h+=report();
  else if(view=="home")h+=home()+`<h2>Bài đã nộp</h2>${D.works.map(work).join("")||"<div class=card>Chưa có bài</div>"}`;
  else{h+=B("home","","🏠 Về nhà mèo")+`<h2>${T[u][0]}</h2>`;
   if(view=="topic")h+=`<div class="card">💡 <b>Ghi nhớ:</b> ${N[u]}<br>${B("quiz","","🎯 Làm 10 câu","go")}</div>${T[u][3].length?"<h2>✍️ Tự luận</h2>":""}`+T[u][3].map((q,i)=>`<div class="card"><p>${q}</p>${B("write",i,"📷 Làm ra giấy và nộp")}</div>`).join("");
@@ -69,10 +79,10 @@ function draw(){let h=`<a class="back" href="/">🔁 Đổi môn</a>${view=="hom
 $.onclick=async e=>{const el=e.target.closest("[data-a]");if(!el)return;const{a,v}=el.dataset;
  if(a=="home"){view="home";return load()}if(a=="reload")return load();
  if(a=="topic"){u=+v;view="topic"}
- if(a=="quiz"){view="quiz";Z={i:0,n:0};question()}
- if(a=="ans"){if(Z.done)return;const ok=v==Z.q.ans;Z.n+=ok;Z.done=ok?"Đúng rồi! 😻":"Đáp án: "+Z.q.ans+" 😿"}
- if(a=="typed"){const x=document.getElementById("in").value.replace(/\s/g,"");if(Z.done||!x)return;const ok=x==Z.q.ans;Z.n+=ok;Z.done=ok?"Đúng rồi! 😻":"Đáp án: "+Z.q.ans+" 😿"}
- if(a=="next"){if(++Z.i<10)question();else rain(["⭐","🐾","💙"]),api("/quiz",{id:u,p:Z.n*10}).catch(fail)}
+ if(a=="quiz"){view="quiz";Z={i:0,n:0,w:[],t:Date.now()};question()}
+ if(a=="ans"){if(Z.done)return;const ok=v==Z.q.ans;Z.n+=ok;if(!ok)Z.w.push([Z.q.q,v,Z.q.ans]);Z.done=ok?"Đúng rồi! 😻":"Đáp án: "+Z.q.ans+" 😿"}
+ if(a=="typed"){const x=document.getElementById("in").value.replace(/\s/g,"");if(Z.done||!x)return;const ok=x==Z.q.ans;Z.n+=ok;if(!ok)Z.w.push([Z.q.q,x,Z.q.ans]);Z.done=ok?"Đúng rồi! 😻":"Đáp án: "+Z.q.ans+" 😿"}
+ if(a=="next"){if(++Z.i<10)question();else rain(["⭐","🐾","💙"]),api("/quiz",{id:u,p:Z.n*10,w:Z.w,min:Math.max(1,Math.round((Date.now()-Z.t)/6e4))}).catch(fail)}
  if(a=="write"){view="write";Z=T[u][3][v];photo=""}
  if(a=="send"){if(busy)return;busy=true;try{await api("/work",{q:Z,img:photo});alert("Đã gửi bài! 🐱");view="home";photo="";await load()}catch(x){fail()}busy=false;return}
  if(a=="img"){imgs[v]=(await api("/img?t="+v)).img;el.outerHTML=`<img alt="Bài làm" src="${imgs[v]}">`;return}

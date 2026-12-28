@@ -18,3 +18,20 @@ const pic=(n,e)=>`<span class="mascot"><img src="/anh/${n}" alt="" onerror="this
 const rain=e=>{for(let i=0;i<18;i++){const s=document.createElement("span");s.className="fall";s.textContent=e[i%e.length];s.style.left=Math.random()*92+"%";s.style.animationDelay=Math.random()+"s";document.body.append(s);setTimeout(()=>s.remove(),3800)}};
 let lastH="",lastK="";
 const paint=(el,h,k)=>{if(h===lastH)return;lastH=h;const fresh=k!==lastK;lastK=k;el.className=fresh?"enter":"";el.innerHTML=h;if(fresh)scrollTo(0,0)};
+
+/* Trạng thái online: bé gửi tín hiệu mỗi 10 giây, phụ huynh nhận lại để hiện chấm xanh */
+document.head.insertAdjacentHTML("beforeend",`<style>#onl{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:496px;margin:auto;display:flex;gap:12px;align-items:center;padding:8px 16px;border-radius:30px;background:#fff;color:#222;box-shadow:0 3px 14px #0004;font:600 14px/1.35 system-ui;white-space:pre-line;z-index:20}#onl b{position:relative;font-size:30px;line-height:1.1}#onl i{position:absolute;right:-3px;bottom:0;width:13px;height:13px;border-radius:50%;border:2px solid #fff;background:#999}#onl.on i{background:#31a24c}body:has(#onl){padding-bottom:80px}</style>`);
+const doing=()=>{try{const m=location.pathname=="/toan",sub=m?"Toán":"Tiếng Anh";
+ if(["learn","topic","write","quiz"].includes(view)){const name=m?T[u][0]:(Q.u.id[0]=="u"?"Unit "+Q.u.n+": ":"")+Q.u.t;let s=view=="write"?"làm tự luận":"đang xem bài";
+  if(view=="quiz"){const i=m?Z.i:Q.i,n=m?10:Q.list.length;s=i<n?`câu ${i+1}/${n}`:"vừa làm xong"}return`${sub} · ${name} · ${s}`}
+ return view=="end"?sub+" · vừa làm xong":"Đang ở trang chính "+(view=="pick"?"":sub)}catch(e){return""}};
+const ping=async()=>{if(typeof view!="undefined"&&view=="login"){document.getElementById("onl")?.remove();return}
+ let el=document.getElementById("onl");
+ try{const r=await fetch("/api/ping",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({doing:doing(),away:document.hidden}),keepalive:true});
+  const j=r.ok?await r.json():{};
+  if(!("online"in j)){el?.remove();return}
+  if(!el){document.body.insertAdjacentHTML("beforeend",'<div id="onl" role="status"><b>🐱<i></i></b><span></span></div>');el=document.getElementById("onl")}
+  const a=j.ago,when=a==null?"chưa thấy bé vào web":a<60?"vừa mới thoát":a<3600?`hoạt động ${Math.floor(a/60)} phút trước`:`hoạt động ${Math.floor(a/3600)} giờ trước`;
+  el.className=j.online?"on":"";el.querySelector("span").textContent=j.online?`Bé đang online\n${j.doing}`:`Bé đang offline\n${when}`;
+ }catch(e){if(el){el.className="";el.querySelector("span").textContent="Mất kết nối, đang thử lại…"}}};
+setTimeout(ping,1500);setInterval(ping,10000);document.addEventListener("visibilitychange",ping);
